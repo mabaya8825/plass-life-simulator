@@ -1,18 +1,1907 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#315f50"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg"><link rel="manifest" href="manifest.webmanifest"><title>PLASS Life Simulator</title><style>*{box-sizing:border-box}body{margin:0;background:#edf2ee;color:#203a31;font:16px system-ui}header{background:#315f50;color:white;padding:22px}main{max-width:850px;margin:auto;padding:16px}section{background:white;border-radius:14px;padding:20px;margin-bottom:16px}button,select,input{font:inherit;padding:12px;border-radius:8px;border:1px solid #b9c9c0;max-width:100%}button{background:#315f50;color:white;cursor:pointer}button:disabled{opacity:.45;cursor:default}label{display:block;margin:12px 0}select,input{width:100%}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.row select{width:auto}h1,h2{margin:0 0 12px}small{color:#526b60}progress{width:100%;accent-color:#315f50}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}#journal{max-height:480px;overflow:auto}#journal p{margin:0;padding:9px 0;border-bottom:1px solid #edf2ee}details{padding:12px}small{display:block;line-height:1.45;margin-top:4px}.stats>div{padding:10px;border:1px solid #e2eae4;border-radius:10px}p{line-height:1.5}[hidden]{display:none!important}body:has(#game:not([hidden])){background:#101d26;color:#e8f2f0}body:has(#game:not([hidden])) header{background:#162b34;padding:12px 20px}body:has(#game:not([hidden])) header h1{font-size:20px}body:has(#game:not([hidden])) main{max-width:1100px}#game{--panel:#1b303b;--muted:#a4bbc1;--line:#34505b}#game section{background:var(--panel);border:1px solid var(--line);box-shadow:0 8px 22px #0002;border-radius:16px;padding:18px}#game small,#game #clock{color:var(--muted)}#game h2{font-size:19px}#game .hud{display:flex;align-items:center;gap:14px}#game .playerIcon{font-size:36px;background:#294b50;border-radius:14px;padding:12px}#game #who{margin:0;font-size:21px}#game #clock{margin:4px 0}#game .speedbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px}#game .speedbar button{background:#263e49;border:1px solid #45616a;padding:9px 13px}#game .speedbar button.active{background:#79d6aa;color:#102b23;border-color:#79d6aa;font-weight:700}#game .scene{position:relative;overflow:hidden;min-height:180px;background:linear-gradient(150deg,#315b67,#172f3b);display:flex;flex-direction:column;justify-content:flex-end}#game .sceneIcon{font-size:60px;position:absolute;right:24px;top:20px;opacity:.9}#game .eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#a5d9ca;font-weight:700}#game #sceneTitle{font-size:27px;margin:8px 0;max-width:75%}#game #sceneDetail{margin:0;color:#d0e3e3;max-width:75%}#game .gamegrid{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;align-items:start}#game .stats{gap:9px}#game .stats>div{background:#142630;border-color:#35505a;padding:12px}#game progress{height:9px;display:block;margin:9px 0;accent-color:#79d6aa}#game #semester .row{gap:6px}#game #semester .row small{background:#142630;padding:6px;border-radius:6px}#game #status{font-size:12px;color:#a4bbc1;line-height:1.7}#game #journal{max-height:500px}#game #journal p{border-color:#34505b;padding:11px 4px;font-size:13px}#game #journal p:first-child{color:#b7f1d1}#game .wallet{margin-left:auto;text-align:right;font-size:22px;font-weight:800;color:#91e5b9}#game .wallet small{font-size:11px;font-weight:500}#game #restart{background:transparent;border-color:#45616a;color:#a4bbc1;font-size:12px}@media(max-width:700px){#game .gamegrid{grid-template-columns:1fr}#game .hud{gap:9px}#game #who{font-size:17px}#game .wallet{font-size:17px}#game .playerIcon{font-size:26px;padding:8px}#game section{padding:14px}#game #sceneTitle{font-size:23px}}</style><header><h1>PLASS Life Simulator</h1>One life. Countless possibilities. <button id="install" style="margin:12px;border-color:white">Install App</button></header><main><section id="setup"><h2>Begin your life</h2><p>You're 18 and ready to start college. Choose your four-year field of study and one extra activity. Watch your life unfold.</p><label>Name<input id="nm" maxlength="40" value="Alex"></label><label>Sex<select id="sex"><option>Female</option><option>Male</option></select></label><label>Sexual Orientation<select id="orientation"><option>Straight</option><option>LGBTQ+</option></select></label><label>Personality<select id="person"></select><small id="personDescription"></small></label><label>Field of Study<select id="degree"></select></label><fieldset style="border:1px solid #b9c9c0;border-radius:12px;margin:18px 0;padding:16px"><legend><strong>Other Activities — Choose your focus</strong></legend><p style="margin-top:0">Your choice determines your daily routine and future opportunities.</p><select id="focus" hidden><option value="">Choose</option><option>Job</option><option>Internship</option><option>Dating</option><option>Startup</option></select><label style="display:flex;gap:12px;align-items:center;border:1px solid #b9c9c0;padding:12px;border-radius:9px"><input type="radio" name="focusChoice" value="Job" style="width:auto;flex:none"><span><strong>Job</strong><small>Earn money and gain work experience.</small></span></label><label style="display:flex;gap:12px;align-items:center;border:1px solid #b9c9c0;padding:12px;border-radius:9px"><input type="radio" name="focusChoice" value="Internship" style="width:auto;flex:none"><span><strong>Internship</strong><small>Build career skills and professional connections.</small></span></label><label style="display:flex;gap:12px;align-items:center;border:1px solid #b9c9c0;padding:12px;border-radius:9px"><input type="radio" name="focusChoice" value="Dating" style="width:auto;flex:none"><span><strong>Dating</strong><small>Meet people and develop romantic relationships.</small></span></label><label style="display:flex;gap:12px;align-items:center;border:1px solid #b9c9c0;padding:12px;border-radius:9px"><input type="radio" name="focusChoice" value="Startup" style="width:auto;flex:none"><span><strong>Startup</strong><small>Develop a business and pursue entrepreneurship.</small></span></label></fieldset><button id="start" disabled>Begin Game</button> <button id="resume" hidden>Continue saved life</button></section><div id="game" hidden><section><div class="hud"><div class="playerIcon">🎓</div><div><div class="eyebrow">Your college journey</div><h2 id="who"></h2><p id="clock"></p></div><div class="wallet" id="wallet"></div></div><div class="row" hidden><button id="auto" hidden>Autoplay: Off</button><select id="mode" hidden><option>Assisted</option><option selected>Full</option></select><label for="speed">Simulation speed</label><select id="speed"><option value="0">Pause</option><option value="1000" selected>Normal</option><option value="100">Fast</option><option value="10">Very fast</option></select><button id="next" hidden>Next hour</button></div><div class="speedbar"><span class="eyebrow">Time control</span><button data-speed="0">Ⅱ Pause</button><button data-speed="1000">▶ 1×</button><button data-speed="100">▶▶ 10×</button><button data-speed="10">▶▶▶ 100×</button></div></section><section class="scene"><div class="sceneIcon" id="sceneIcon">🏫</div><div class="eyebrow">Campus life · Current activity</div><h2 id="sceneTitle"></h2><p id="sceneDetail"></p></section><div class="gamegrid"><section><h2>Academic progress</h2><div id="semester"></div><h2 style="margin-top:20px">Life progress</h2><div class="stats" id="stats"></div><p id="status"></p></section><section><h2>Life journal</h2><div id="journal"></div></section></div><details hidden><summary>Manual activities and schedule</summary><section><div class="row" id="actions"></div><h3>Today's schedule</h3><div id="schedule"></div></section></details><section><button id="restart">Start a new life</button></section></div><section id="ending" hidden></section><section id="outcomePage" hidden></section></main><script>
-const $=id=>document.getElementById(id), personalities=['Intellectual','Social Butterfly','Ambitious','Romantic','Adventurer','Practical'], degrees=[['Arts & Humanities',4,'Creative professional',45000],['STEM',4,'Technical professional',72000],['Business & Finance',4,'Business analyst',58000],['Politics & Government',4,'Public service worker',55000],['Medicine & Health Sciences',4,'Healthcare worker',48000],['Education & Social Sciences',4,'Education assistant',42000]], people=['Jordan','Taylor','Morgan','Casey','Riley','Jamie']; let s,auto=false,timer;
-const descriptions={'Intellectual':'Shy, nerdy and studious','Social Butterfly':'Outgoing and sociable','Ambitious':'Career-driven and entrepreneurial','Romantic':'Relationship and family oriented','Adventurer':'Spontaneous and risk-taking','Practical':'Disciplined and financially cautious'};personalities.forEach(x=>$('person').add(new Option(x+' — '+descriptions[x],x)));$('person').onchange=()=>{$('personDescription').textContent=descriptions[$('person').value]};degrees.forEach((x,i)=>$('degree').add(new Option(x[0]+' · 4 years',i)));
-const money=x=>Math.round(x).toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}), age=()=>18+Math.floor(s.day/365), log=x=>{s.log.unshift('Age '+age()+' · Day '+(s.day+1)+' · '+String(s.hour).padStart(2,'0')+':00 — '+x);s.log=s.log.slice(0,100)}, clamp=x=>Math.max(0,Math.min(100,x));
-function save(){try{localStorage.setItem('plass-college-v2',JSON.stringify(s))}catch{}}
-function start(){s={name:$('nm').value.trim()||'Alex',sex:$('sex').value,orientation:$('orientation').value,person:$('person').value,focus:$('focus').value,career:0,stage:'Single',degree:+$('degree').value,day:0,hour:7,cash:2500,energy:85,health:80,happy:75,social:50,credits:0,graduated:false,job:'Student',salary:0,partner:'',bond:0,married:false,children:0,pregnant:-1,business:'',log:[],ended:false};log('Started college');openGame();$('speed').value='1000';setAuto(true)}
-function openGame(){s.sex??='Female';s.orientation??='Straight';s.familySupport??=[0,350,650,1000,1500][Math.floor(Math.random()*5)];s.grant??=s.familySupport<=350?900:300;s.scholarship??=0;s.income??=0;s.expenses??=0;s.studentDebt??=0;s.startupRevenue??=0;s.marriageQuality??=70;s.divorces??=0;s.housing??='Stable';s.grades??=[];s.score??=70;s.termStudy??=0;s.termDays??=0;s.jobNote??='Building experience';s.boss??=70;s.leisure??=80;s.focus??='Job';s.career??=0;s.stage??=s.married?'Married':s.partner?'Dating':'Single';$('setup').hidden=true;$('ending').hidden=true;$('outcomePage').hidden=true;$('game').hidden=false;render()}
-function plan(h){if(h<7||h>=23)return 'Sleep';if(h===7||h===12||h===18)return 'Eat';if(s.day%7<5&&h>=8&&h<10&&!s.graduated)return 'Class';if(s.day%7<5&&h>=8&&h<17&&s.salary)return 'Work';if(h===19)return 'Gym';if(h===17&&s.person==='Adventurer'&&s.day%7===5)return 'Socialize';if(h===20)return s.focus==='Dating'||['Social Butterfly','Romantic'].includes(s.person)?'Socialize':s.graduated?'Relax':'Study';if(h===21&&s.partner)return 'Date';if(h>=14&&h<(s.focus==='Job'?18:17)&&!s.graduated&&s.day%7<5)return ({Job:'Part-time work',Internship:'Internship',Dating:s.partner?'Date':'Socialize',Startup:'Startup work'})[s.focus];if(s.energy<25)return 'Sleep';if(s.cash<100&&h>=10&&h<18&&s.day%7>=5)return 'Part-time work';return s.person==='Intellectual'&&!s.graduated?'Study':s.person==='Ambitious'&&s.salary?'Work':s.person==='Social Butterfly'?'Socialize':'Relax'}
-function event(x){log(x);if(auto&&$('mode').value==='Assisted')setAuto(false)}
-function meetSomeone(a){if(s.partner)return;let places={'Class':['in class',.006],'Study':['at the library',.004],'Work':['at work',.008],'Part-time work':['at a part-time job',.008],'Internship':['during an internship',.009],'Startup work':['at a business networking event',.007],'Gym':['at the gym',.006],'Eat':['at a café',.002],'Party':['at a party or bar',.045],'Socialize':['through mutual friends',.035],'Relax':['through a dating app',.002]};let p=places[a];if(!p)return;let factor=({Intellectual:.7,'Social Butterfly':1.5,Ambitious:1,Romantic:1.4,Adventurer:1.2,Practical:.8}[s.person]||1)*(s.focus==='Dating'?1.5:1);if(Math.random()>=p[1]*factor)return;let partnerSex=s.orientation==='Straight'?(s.sex==='Female'?'Male':'Female'):(Math.random()<.75?s.sex:(s.sex==='Female'?'Male':'Female'));let names=partnerSex==='Female'?['Emma','Olivia','Sophia','Mia','Isabella','Avery','Chloe','Amelia']:['Liam','Noah','Oliver','James','Lucas','Ethan','Benjamin','Leo'];s.partnerSex=partnerSex;s.partner=names[Math.floor(Math.random()*names.length)];s.meetingPlace=p[0];s.bond=15;s.stage='Casual dating';event('Met '+s.partner+' '+p[0]+' and began casual dating')}function act(a){if(s.ended)return;meetSomeone(a);let beforeCash=s.cash;s.energy-=3;s.happy-=.4;s.social-=.3;switch(a){case'Sleep':s.energy+=15;s.health+=.4;break;case'Eat':s.cash-=6;s.energy+=6;s.health+=1;break;case'Class':s.termStudy+=s.energy<25?.4:1;s.energy-=3;break;case'Study':s.termStudy+=s.person==='Intellectual'?1.4:.7;s.energy-=3;break;case'Party':s.cash-=45+Math.round(Math.random()*70);s.energy-=15;s.health=clamp(s.health-5);s.leisure=clamp(s.leisure-12);s.happy+=8;if(Math.random()<.12){s.health=clamp(s.health-12);s.leisure=clamp(s.leisure-15);event('Substance misuse caused health and personal problems')}else event('Stayed out partying and overspent');break;case'Recovery':s.leisure=clamp(s.leisure+8);s.health+=3;s.cash-=10;event('Took time to recover and rebuild healthier habits');break;case'Gym':s.leisure=clamp(s.leisure+1);s.health+=2;s.energy-=6;s.happy+=2;break;case'Internship':s.cash+=10;s.career=clamp(s.career+.15);s.energy-=4;break;case'Startup work':s.career=clamp(s.career+.2);s.cash+=Math.random()<.2?25:0;s.energy-=4;if(!s.business&&s.career>35&&Math.random()<.003){s.business='Independent startup';event('Launched an independent startup')}if(s.business){let profit=Math.round(Math.random()*180-45);if(Math.random()<.003){profit+=5000+Math.round(Math.random()*20000);event('Startup secured a major customer')}s.cash+=profit;s.startupRevenue+=profit;}break;case'Part-time work':s.career=clamp(s.career+.1);s.cash+=19;s.energy-=4;break;case'Work':s.boss=clamp(s.boss+(s.energy<25?-3:s.energy<45?-1:.25));if(s.boss<15){event('Lost job after repeated performance concerns');s.salary=0;s.job='Unemployed';s.jobNote='Fired — seeking new employment';s.career=clamp(s.career-20);break}if(s.boss<35)s.jobNote='At risk of being fired';else if(s.boss<55)s.jobNote='Boss unhappy with performance';else if(s.boss>85)s.jobNote='Boss pleased with performance';s.career=clamp(s.career+.08);if(Math.random()<({Intellectual:.00035,'Social Butterfly':.00045,Ambitious:.00065,Romantic:.0003,Adventurer:.0004,Practical:.00045}[s.person]||.0003)){s.salary*=1.12;s.jobNote='Recently promoted';event('Got promoted — salary increased')}s.cash+=s.salary/2080;s.energy-=4;break;case'Socialize':s.cash-=s.person==='Practical'?2:5;s.leisure=clamp(s.leisure+2);s.social+=9;s.happy+=3;break;case'Date':if(s.partner){if(!s.married&&Math.random()<.003){event('Broke up with '+s.partner);s.partner='';s.bond=0;s.stage='Break-up';break}s.bond=clamp(s.bond+(s.person==='Romantic'?6:4));if(s.bond>=65&&s.stage==='Casual dating'){s.stage='Committed relationship';event('Entered a committed relationship with '+s.partner)}s.happy+=5;s.social+=5;s.cash-=6;if(!s.married&&s.bond>=85&&s.day>180&&Math.random()<.0015){s.married=true;s.stage='Married';s.marriageQuality=55+Math.random()*40;event('Married '+s.partner)}if(s.married){s.marriageQuality=clamp(s.marriageQuality+(s.cash<0?-1:.3)+(Math.random()-.5)*5);if(s.marriageQuality<35&&Math.random()<.025){event('Marriage ended in divorce');s.married=false;s.divorces++;s.partner='';s.bond=0;s.stage='Divorced';break}}if(s.bond>65&&s.partnerSex&&s.partnerSex!==s.sex&&s.pregnant<0&&s.children<2&&Math.random()<.0005){s.pregnant=s.day;event('Expecting a child')}}break;case'Marry':if(s.partner&&s.bond>=75&&!s.married){s.married=true;s.stage='Married';event('Married '+s.partner)}break;case'Apply for job':if(s.graduated&&!s.salary){s.job=degrees[s.degree][2];s.salary=degrees[s.degree][3];s.boss=70;s.jobNote='Started a new job';event('Accepted a job as '+s.job)}break;case'Restaurant':case'Software business':if(!s.business&&s.cash>=15000){s.cash-=15000;s.business=a;event('Opened '+a)}break;default:s.happy+=3;s.energy+=2}
-if(['Class','Study'].includes(a)&&s.day%7===0)recordActivity(a);s.hour++;if(s.hour===24){s.hour=0;s.day++;s.termDays++;s.cash-=(s.person==='Practical'?18:s.person==='Adventurer'?27:22)+s.children*10;if(!s.graduated)s.cash-=8;if(s.business)s.cash+=Math.round(Math.random()*160-35);if(s.day%30===0){let support=s.familySupport+s.grant+s.scholarship;if(s.familySupport)event('Received '+money(s.familySupport)+' in family support');if(s.grant)event('Received '+money(s.grant)+' in student grants');if(s.scholarship)event('Received '+money(s.scholarship)+' in scholarship support');if(s.partner&&s.bond>65&&Math.random()<.35){let gift=100+Math.floor(Math.random()*200);support+=gift;event('Partner contributed '+money(gift)+' toward living expenses')}s.cash+=support;}if(s.pregnant>=0&&s.day-s.pregnant>=280){s.children++;s.pregnant=-1;event('Welcomed a child into the family')}if(s.graduated&&s.salary&&s.day%365===0){s.salary*=1.03;log('Annual salary review')}if(age()>=65&&s.salary){s.job='Retired';s.salary=0;event('Retired from career')}if(age()>=100){s.ended=true;setAuto(false);log('Lifetime complete')}}
-if(s.cash>beforeCash)s.income+=s.cash-beforeCash;else s.expenses+=beforeCash-s.cash;if(s.hour===0&&s.day%182===0)finishTerm();for(const k of ['energy','health','happy','social'])s[k]=clamp(s[k]);if(s.hour===0||s.ended)render()}
-function grade(n){return n>=97?'A+':n>=93?'A':n>=90?'A−':n>=87?'B+':n>=83?'B':n>=80?'B−':n>=77?'C+':n>=73?'C':n>=70?'C−':n>=67?'D+':n>=60?'D':'F'}function currentScore(){return clamp(45+Math.min(35,s.termStudy/Math.max(1,s.termDays)*15)+s.health*.12+s.leisure*.08+(s.person==='Intellectual'?5:0))}function finishTerm(){let score=clamp(currentScore()+Math.random()*16-8);s.grades.push({score,grade:grade(score)});s.scholarship=score>=90?650:score>=83?350:0;if(s.scholarship)event('Merit scholarship awarded: '+money(s.scholarship)+' per month');if(score>=60)s.credits+=15;event('Semester '+s.grades.length+' completed — Grade '+grade(score));s.termStudy=0;s.termDays=0;if(s.grades.length>=2&&s.grades.slice(-2).every(x=>x.score<60)){finishCollege('Dropped out after academic difficulties');return}if(s.cash<-18000){let aid=Math.min(12000,-s.cash-5000);s.cash+=aid;s.studentDebt=(s.studentDebt||0)+aid;event('Emergency student loan approved: '+money(aid));}if(s.cash<-35000&&s.studentDebt>35000&&score<60&&Math.random()<.08){finishCollege('Left college due to financial hardship');return}if(s.grades.length<8){if(s.business&&s.startupRevenue>12000&&Math.random()<.35){finishCollege('Voluntarily left college to expand a promising business');return}if(s.married&&s.children&&Math.random()<.08){finishCollege('Left college to focus on family responsibilities');return}if(s.cash<-12000&&!s.partner&&s.familySupport<400&&s.happy<35&&Math.random()<.18){s.housing='Homeless';finishCollege('Left college after losing stable housing');return}if(s.health<25&&Math.random()<.2){finishCollege('Left college to address serious health challenges');return}}if(s.grades.length===8){s.graduated=s.credits>=120;finishCollege(s.graduated?'Graduated':'Completed four years without graduating')}}function finishCollege(reason){s.endReason=reason;s.ended=true;setAuto(false);$('speed').value='0';let avg=s.grades.reduce((a,b)=>a+b.score,0)/Math.max(1,s.grades.length);let future;if(s.graduated){future=s.business?'Continues running a business':s.focus==='Startup'&&s.career>55?'Plans to launch a startup':s.degree===4&&avg>=85?'Pursues medical school admission':s.degree===3&&avg>=75?'Begins a public service or political career':s.degree===3?'Explores government employment':s.degree===0?'Pursues a creative career':s.degree===1?'Pursues a STEM career':s.degree===2?'Seeks a corporate career':'Seeks employment or further education'}else future=s.cash<-10000&&!s.partner?'Faces housing insecurity and possible homelessness':s.partner?'Moves in with partner and considers returning to college':s.business?'Continues business without a degree':'Seeks work and a possible return to education';s.outcome=[reason,future,s.partner?'In a relationship with '+s.partner+(s.children?' and raising '+s.children+' child(ren)':''):'Single',s.children?'Started a family':s.pregnant>=0?'Expecting a child':'No children','Final average: '+grade(avg)+' · '+s.credits+'/120 credits','Final finances: '+money(s.cash)+' · Student loans: '+money(s.studentDebt||0)];log(reason);save();renderAcademic()}function renderAcademic(){let e=$('semester');e.replaceChildren();let p=document.createElement('p');p.textContent='Semester '+Math.min(8,s.grades.length+1)+' of 8 · Current grade: '+(s.ended?(s.grades.at(-1)?.grade||'—'):grade(currentScore()));e.append(p);let bar=document.createElement('progress');bar.max=182;bar.value=s.ended?182:s.termDays;e.append(bar);let row=document.createElement('div');row.className='row';for(let i=0;i<8;i++){let t=document.createElement('small');t.textContent='Sem '+(i+1)+': '+(s.grades[i]?.grade||'—');row.append(t)}e.append(row);$('ending').hidden=!s.ended;if(s.ended){$('game').hidden=true;$('setup').hidden=true;$('outcomePage').hidden=true;let e=$('ending');e.replaceChildren();let title=document.createElement('h2');title.textContent='College Report Card';e.append(title);let info=document.createElement('p');info.textContent=s.name+' · '+s.sex+' · '+s.orientation+' · '+degrees[s.degree][0];e.append(info);for(let y=0;y<4;y++){let terms=s.grades.slice(y*2,y*2+2);let card=document.createElement('div');card.style.cssText='border:1px solid #cbd9cf;border-radius:12px;padding:16px;margin:12px 0';let t=document.createElement('h3');t.textContent='Year '+(y+1)+' — '+(terms.length?grade(terms.reduce((a,b)=>a+b.score,0)/terms.length):'Not reached');card.append(t);let p=document.createElement('p');p.textContent=terms.length?terms.length+' of 2 semesters completed · '+terms.filter(x=>x.score>=60).length*15+' credits earned':'No academic record';card.append(p);e.append(card)}let summary=document.createElement('p');summary.textContent=(s.graduated?'Graduated':'Did not graduate')+' · '+s.credits+'/120 credits';e.append(summary);let next=document.createElement('button');next.textContent='View Life Outcome';next.onclick=showOutcome;e.append(next);window.scrollTo(0,0)}}function showOutcome(){$('ending').hidden=true;let e=$('outcomePage');e.hidden=false;e.replaceChildren();let banner=document.createElement('div');banner.style.cssText='background:#315f50;color:white;border-radius:14px;padding:26px;text-align:center;margin-bottom:18px';let icon=document.createElement('div');icon.style.fontSize='48px';icon.textContent=s.graduated?'🎓':'🌱';banner.append(icon);let title=document.createElement('h2');title.textContent='The Next Chapter';banner.append(title);let name=document.createElement('p');name.textContent=s.name+' · Age '+age();banner.append(name);e.append(banner);let n=s.name, avg=s.grades.reduce((a,b)=>a+b.score,0)/Math.max(1,s.grades.length), field=degrees[s.degree][0], debt=s.studentDebt||0;let pick=(xs,k)=>xs[(Math.abs(Math.round(s.day+s.cash+s.credits+k))%xs.length)];let academic=s.graduated?(avg>=90?n+' completed the '+field+' program with outstanding grades, opening doors to further education and competitive opportunities.':avg>=75?n+' earned a degree in '+field+' after balancing coursework with life outside the classroom.':n+' persevered through academic difficulties and ultimately earned a degree in '+field+'.'):n+' left college before completing the '+field+' degree, having earned '+s.credits+' credits. '+pick(['Returning to school remains a possibility.','The next priority is finding stability outside college.','The experience provided lessons that may help in a future attempt.'],1);let career=s.graduated? (s.business?n+' already has a business and can now devote more time to developing it.':s.focus==='Startup'&&s.career>55?n+' plans to turn entrepreneurial experience into a new venture.':n+' '+(s.degree===4&&avg>=85?'plans to apply to medical school and prepare for the next stage of training.':s.degree===3?'hopes to build a career in public service, government or politics.':s.degree===0?'is exploring creative and cultural professions.':s.degree===1?'is preparing to seek technical or scientific employment.':s.degree===2?'is exploring business and finance opportunities.':'is considering education, community services or further study.')):n+' will need to explore employment, vocational training or a return to college. '+(s.business?'The existing business offers another possible path.':'Finding reliable income is an important next step.');career+=' '+(s.focus==='Job'?'Part-time employment provided experience balancing work and study.':s.focus==='Internship'?'Internship experience may help with future applications.':s.focus==='Dating'?'College also provided opportunities to develop personal relationships.':'Entrepreneurship was a major focus during college.');let finance=n+' finished with '+(s.cash>=0?money(s.cash)+' in available funds.':money(-s.cash)+' in cash shortfall.')+(debt?' Student loans total '+money(debt)+'.':' No student loans are recorded.')+' '+(s.cash<0?'Building a sustainable budget is now a priority.':s.cash>=10000?'These savings provide a useful cushion for the transition into adult life.':'Careful budgeting will help during the transition.');let romance=s.partner?n+' met '+s.partner+' '+(s.meetingPlace||'during college')+' and is now '+(s.bond>=65?'in a committed relationship':'casually dating')+'. '+(s.bond>=75?'Their strong connection may lead to a shared future.':'They are still discovering what they want from the relationship.'):n+' ends this chapter single. '+pick(['There is time to pursue relationships in the future.','The next chapter offers opportunities to meet new people.','Personal goals can take priority for now.'],2);let family=s.children?n+' is raising '+s.children+' '+(s.children===1?'child':'children')+' while preparing for the next chapter. Balancing family responsibilities with work or further study will be important.':s.pregnant>=0?n+' is expecting a child, bringing new responsibilities and plans for the future.':n+' has no children at the end of college and can decide whether to pursue parenthood later.';let health=n+' ends college '+(s.health>=75?'in generally good health. Maintaining healthy routines can support future goals.':s.health>=40?'with some health challenges. Rest and healthier routines may help with recovery.':'with significant health challenges. Access to care and a supportive routine will be important.');let future=s.graduated?pick(['A new chapter begins, with education providing a foundation rather than a guarantee of success.','College is complete, but the choices ahead will shape the next stage of life.','The experiences of the past four years will inform the decisions that come next.'],3):pick(['This ending is a change of direction, not the end of the story.','A different path may offer opportunities to rebuild and develop new skills.','The next chapter will depend on available support and future choices.'],4);if(s.endReason)academic+=' '+s.endReason+'.';if(s.business&&s.startupRevenue>12000)career=n+' built a promising startup that generated '+money(s.startupRevenue)+' in net proceeds from startup work. '+(s.startupRevenue>50000?'The venture has achieved substantial financial success.':'The business offers a viable alternative to a conventional career.');if(s.married)romance=n+' married '+s.partner+' during college. '+(s.marriageQuality>=65?'Their marriage is supportive and provides a foundation for their future.':'Their marriage is experiencing difficulties and its future is uncertain.');if(s.divorces)romance+=' The character also experienced '+s.divorces+' divorce(s).';if(s.housing==='Homeless')finance+=' The character lost stable housing and faces an uncertain period of homelessness.';if(s.happy<25)health+=' Emotional distress and despair have made everyday life difficult. Support and access to services could help.';let sections=[['Education',academic],['Career and ambitions',career],['Financial situation',finance],['Love and relationships',romance],['Family life',family],['Health and lifestyle',health],['Looking ahead',future]];sections.forEach(([label,paragraph])=>{let c=document.createElement('div');c.style.cssText='background:#edf2ee;border-radius:12px;padding:16px;margin:12px 0;color:#233c32;line-height:1.65';let t=document.createElement('h3');t.textContent=label;c.append(t);let p=document.createElement('p');p.textContent=paragraph;c.append(p);e.append(c)});let b=document.createElement('button');b.textContent='Begin a New Journey';b.onclick=()=>{setAuto(false);e.hidden=true;$('ending').hidden=true;$('game').hidden=true;$('setup').hidden=false;$('resume').hidden=true;window.scrollTo(0,0)};e.append(b);window.scrollTo(0,0)}
-function recordActivity(a){let label=a==='Eat'?(s.hour<11?'Breakfast':s.hour<16?'Lunch':'Dinner'):a==='Class'?'Attended class':a==='Sleep'?'Sleep':a;let last=s.log[0];if(last&&typeof last==='object'&&last.label===label&&last.day===s.day&&last.end===s.hour){last.end=s.hour+1}else{s.log.unshift({label,day:s.day,start:s.hour,end:s.hour+1});s.log=s.log.slice(0,150)}}function hourTick(){if(s.ended)return;let a=plan(s.hour);if(s.hour===21&&age()<65&&Math.random()<({Intellectual:.015,'Social Butterfly':.15,Ambitious:.025,Romantic:.04,Adventurer:.19,Practical:.01}[s.person]||.02))a='Party';if(s.hour===19&&s.leisure<45&&Math.random()<.35)a='Recovery';if(s.graduated&&!s.salary&&age()<65&&s.hour===9&&Math.random()<.15)a='Apply for job';if((s.person==='Ambitious'||s.focus==='Startup')&&s.cash>=20000&&!s.business&&s.hour===17)a='Software business';act(a)}
-function tick(){for(let i=0;i<24&&!s.ended;i++)hourTick();if(s.ended){setAuto(false);save();renderAcademic()}}function setAuto(v){auto=v;clearInterval(timer);$('auto').textContent='Autoplay: '+(v?'On':'Off');if(v&&+$('speed').value>0)timer=setInterval(tick,+$('speed').value)}
-function render(){renderAcademic();let activity=plan(s.hour),icons={Class:'🏫',Study:'📚',Sleep:'🌙',Eat:'🍽️',Work:'💼','Part-time work':'💼',Internship:'🗂️','Startup work':'🚀',Date:'💞',Gym:'🏃',Socialize:'☕',Party:'🎉',Relax:'🌿'};$('sceneIcon').textContent=icons[activity]||'🏫';$('sceneTitle').textContent=activity;$('sceneDetail').textContent='Day '+(s.day+1)+' · '+String(s.hour).padStart(2,'0')+':00 · '+degrees[s.degree][0];$('wallet').textContent=money(s.cash);let wl=document.createElement('small');wl.textContent='Available funds';$('wallet').append(wl);document.querySelectorAll('[data-speed]').forEach(b=>b.classList.toggle('active',b.dataset.speed===$('speed').value));$('who').textContent=s.name+' · '+s.person+' · Focus: '+s.focus;$('clock').textContent='Age '+age()+' · Year '+Math.min(4,Math.floor(s.grades.length/2)+1)+' · Semester '+Math.min(8,s.grades.length+1);$('stats').replaceChildren();for(const [k,v,sub] of [['Health',s.health,s.health>=80?'Healthy and active':s.health>=55?'Managing daily health':s.health>=30?'Health declining — needs rest':'Serious health difficulties'],['Romance',s.bond,s.stage+(s.partner?' · '+s.partner:'')+(s.pregnant>=0?' · Expecting a child':s.married?' · Children: '+s.children:'')],['Job',s.career,s.salary?s.job+' · '+s.jobNote:s.job==='Unemployed'?s.jobNote:s.business?s.business:s.focus==='Internship'?'Intern':s.focus==='Job'?'Part-time worker':s.focus==='Startup'?'Aspiring founder':'Not employed'],['Financial',clamp(50+s.cash/200),s.cash<0?'Cash deficit · '+money(s.cash):s.cash<500?'Financial hardship · '+money(s.cash):'Savings · '+money(s.cash)],['Social / Leisure',s.leisure,s.leisure<35?'Unhealthy habits':s.leisure<65?'Unbalanced lifestyle':'Balanced lifestyle'],['Degree',s.graduated?100:Math.min(99,100*Math.min(s.credits/(degrees[s.degree][1]*30),s.day/1456)),s.graduated?'Graduated':degrees[s.degree][0]+' · Year '+Math.min(degrees[s.degree][1],1+Math.floor(s.grades.length/2))+' · '+Math.floor(s.credits)+' credits earned']]){let d=document.createElement('div');d.textContent=k+' '+Math.round(v)+'%';let p=document.createElement('progress');p.max=100;p.value=v;p.style.accentColor=v<35?'#c53d3d':v<65?'#c18b27':'#315f50';d.append(p);let t=document.createElement('small');t.textContent=sub;d.append(t);$('stats').append(d)}$('status').textContent='Income: '+money(s.income)+' · Expenses: '+money(s.expenses)+' · Monthly support: '+money(s.familySupport+s.grant+s.scholarship)+' · Student loans: '+money(s.studentDebt||0)+' | '+money(s.cash)+' · '+s.job+' · '+degrees[s.degree][0]+' · '+(s.graduated?'Graduated':Math.floor(s.credits)+' credits')+' · '+(s.partner?(s.married?'Married to ':'Dating ')+s.partner+' ('+s.bond+'%)':'Single')+' · Children: '+s.children+(s.pregnant>=0?' · Expecting':'')+(s.business?' · '+s.business:'')+(s.ended?' · College journey complete':'');$('actions').replaceChildren();for(const a of ['Class','Study','Gym','Eat','Sleep','Socialize','Date','Relax','Part-time work','Work','Apply for job','Marry','Restaurant','Software business']){if((['Class','Study'].includes(a)&&s.graduated)||(a==='Date'&&!s.partner)||(a==='Work'&&!s.salary)||(a==='Apply for job'&&(!s.graduated||s.salary||age()>=65))||(a==='Marry'&&(!s.partner||s.married||s.bond<75))||(['Restaurant','Software business'].includes(a)&&(s.business||s.cash<15000)))continue;let b=document.createElement('button');b.textContent=a;b.disabled=s.ended;b.onclick=()=>{setAuto(false);act(a)};$('actions').append(b)}$('schedule').replaceChildren();for(let h=0;h<24;h++){let d=document.createElement('div');d.textContent=String(h).padStart(2,'0')+':00 — '+plan(h);if(h===s.hour)d.style.fontWeight='bold';$('schedule').append(d)}$('journal').replaceChildren();s.log.forEach(x=>{let p=document.createElement('p');p.textContent=typeof x==='string'?x:'Day '+(x.day+1)+' · '+String(x.start).padStart(2,'0')+':00–'+String(x.end).padStart(2,'0')+':00 · '+x.label;$('journal').append(p)});save()}
-document.querySelectorAll('[data-speed]').forEach(b=>b.onclick=()=>{$('speed').value=b.dataset.speed;setAuto(+b.dataset.speed>0&&!s.ended);document.querySelectorAll('[data-speed]').forEach(x=>x.classList.toggle('active',x===b))});document.querySelectorAll('[name=focusChoice]').forEach(el=>el.onchange=()=>{$('focus').value=el.value;$('start').disabled=false});$('start').onclick=()=>{if($('focus').value)start()};$('auto').onclick=()=>setAuto(!auto&&!s.ended);$('next').onclick=()=>{setAuto(false);tick()};$('speed').onchange=()=>setAuto(+$('speed').value>0&&!s.ended);$('restart').onclick=()=>{if(confirm('Replace your saved life?')){setAuto(false);$('game').hidden=true;$('setup').hidden=false}};try{let old=JSON.parse(localStorage.getItem('plass-college-v2'));if(old&&!old.ended){$('resume').textContent='Continue saved life';$('resume').hidden=false;$('resume').onclick=()=>{s=old;openGame();$('speed').value='1000';setAuto(!s.ended)}}}catch{}let installPrompt;addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});$('install').onclick=async()=>{if(installPrompt){await installPrompt.prompt();installPrompt=null}else alert('Open your browser menu and choose Install app or Add to Home Screen. On iPhone use Safari Share > Add to Home Screen.')};if(matchMedia('(display-mode: standalone)').matches)$('install').hidden=true;addEventListener('appinstalled',()=>{$('install').hidden=true});if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
-</script></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f1b24">
+<title>PLASS Life Simulator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b141c;
+    --bg-2: #11202b;
+    --panel: rgba(19, 34, 46, 0.78);
+    --panel-solid: #13222e;
+    --panel-soft: rgba(255, 255, 255, 0.04);
+    --line: rgba(163, 212, 200, 0.16);
+    --line-strong: rgba(121, 214, 170, 0.35);
+    --text: #eef6f4;
+    --muted: #98b2bc;
+    --accent: #6ce0a7;
+    --accent-2: #4cb8c4;
+    --accent-ink: #0a241c;
+    --warn: #f0b64d;
+    --danger: #f06d6d;
+    --romance: #f48fb1;
+    --school: #7db4ff;
+    --career: #f0b64d;
+    --shadow: 0 18px 48px rgba(0, 0, 0, 0.38);
+    --radius: 18px;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; min-height: 100%; }
+  body {
+    background:
+      radial-gradient(1200px 600px at 10% -10%, rgba(76, 184, 196, 0.18), transparent 60%),
+      radial-gradient(900px 500px at 95% 5%, rgba(108, 224, 167, 0.14), transparent 55%),
+      linear-gradient(180deg, #091118 0%, #0d1822 50%, #091219 100%);
+    color: var(--text);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Subtle ambient grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.035;
+    background-image: radial-gradient(#fff 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  [hidden] { display: none !important; }
+
+  .app-shell {
+    position: relative;
+    z-index: 1;
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 16px 16px 40px;
+  }
+
+  /* Top header */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 18px;
+    margin-bottom: 16px;
+    background: var(--panel);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-badge {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #2d7d63, #19454e);
+    border: 1px solid var(--line-strong);
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    box-shadow: 0 6px 18px rgba(108, 224, 167, 0.22);
+  }
+  .brand h1 {
+    margin: 0;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+    letter-spacing: 0.02em;
+  }
+  .brand small {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 1px;
+  }
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* Buttons */
+  button {
+    font: inherit;
+    font-weight: 600;
+    border-radius: 11px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text);
+    padding: 9px 14px;
+    cursor: pointer;
+    transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+  button:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--line-strong);
+    transform: translateY(-1px);
+  }
+  button:active:not(:disabled) { transform: translateY(0); }
+  button:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-primary {
+    background: linear-gradient(135deg, #74e6ae 0%, #44c49c 100%);
+    color: var(--accent-ink);
+    border: none;
+    box-shadow: 0 8px 24px rgba(108, 224, 167, 0.32);
+    font-weight: 800;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: linear-gradient(135deg, #87f0bc 0%, #52d2aa 100%);
+    box-shadow: 0 10px 28px rgba(108, 224, 167, 0.44);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--muted);
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+  .btn-danger {
+    background: rgba(240, 109, 109, 0.14);
+    border-color: rgba(240, 109, 109, 0.38);
+    color: #ffb0b0;
+  }
+  .btn-danger:hover:not(:disabled) {
+    background: rgba(240, 109, 109, 0.25);
+  }
+
+  /* Glass Panels */
+  .card {
+    background: var(--panel);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+  }
+  h2, h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    margin: 0 0 10px;
+  }
+  .muted { color: var(--muted); }
+
+  /* SETUP SCREEN */
+  .setup-hero {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  .avatar-stage {
+    position: sticky;
+    top: 16px;
+    text-align: center;
+    background:
+      radial-gradient(240px 200px at 50% 30%, rgba(108, 224, 167, 0.22), transparent 70%),
+      linear-gradient(180deg, #162b38 0%, #0e1d27 100%);
+    border: 1px solid var(--line-strong);
+    border-radius: 20px;
+    padding: 22px 18px;
+  }
+  .avatar-preview-frame {
+    width: 190px;
+    height: 190px;
+    margin: 12px auto 14px;
+    border-radius: 24px;
+    background: linear-gradient(160deg, #1f3c4c, #10212b);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.35);
+  }
+  .field-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  label.input-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  input[type="text"], select {
+    width: 100%;
+    padding: 11px 13px;
+    border-radius: 11px;
+    border: 1px solid var(--line);
+    background: rgba(8, 17, 24, 0.72);
+    color: var(--text);
+    font: inherit;
+    outline: none;
+    transition: border-color 0.18s ease;
+  }
+  input[type="text"]:focus, select:focus {
+    border-color: var(--accent);
+  }
+
+  .choice-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 10px 0 18px;
+  }
+  .focus-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin: 10px 0 18px;
+  }
+  .select-card {
+    position: relative;
+    text-align: left;
+    padding: 13px;
+    border-radius: 14px;
+    background: rgba(9, 19, 27, 0.65);
+    border: 1px solid var(--line);
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .select-card:hover {
+    border-color: rgba(108, 224, 167, 0.42);
+    background: rgba(20, 39, 51, 0.85);
+    transform: translateY(-1px);
+  }
+  .select-card.selected {
+    border-color: var(--accent);
+    background: linear-gradient(145deg, rgba(108, 224, 167, 0.18), rgba(19, 39, 50, 0.92));
+    box-shadow: 0 0 0 1px rgba(108, 224, 167, 0.28), 0 8px 22px rgba(108, 224, 167, 0.14);
+  }
+  .select-card .card-top {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 5px;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .select-card small {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  .badge {
+    display: inline-block;
+    margin-top: 7px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    background: rgba(108, 224, 167, 0.14);
+    color: var(--accent);
+    border: 1px solid rgba(108, 224, 167, 0.24);
+  }
+  .setup-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+
+  /* IN-GAME HUD */
+  .hud-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 14px 18px;
+    margin-bottom: 14px;
+  }
+  .hud-identity {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .hud-portrait {
+    width: 62px;
+    height: 62px;
+    border-radius: 16px;
+    background: linear-gradient(155deg, #21414f, #0f202a);
+    border: 1px solid var(--line-strong);
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .hud-meta h2 {
+    font-size: 20px;
+    margin: 0;
+  }
+  .pill-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 5px;
+  }
+  .pill {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--line);
+    color: var(--muted);
+  }
+  .pill.accent {
+    color: var(--accent);
+    border-color: rgba(108, 224, 167, 0.3);
+    background: rgba(108, 224, 167, 0.1);
+  }
+  .hud-wallet-wrap {
+    position: relative;
+    text-align: right;
+    min-width: 140px;
+  }
+  .wallet-val {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1.1;
+  }
+  .wallet-val.neg { color: var(--danger); }
+  .float-layer {
+    position: absolute;
+    right: 0;
+    top: -12px;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+  .float-chip {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(12, 24, 33, 0.9);
+    border: 1px solid var(--line);
+    animation: floatUp 1.4s ease forwards;
+  }
+  .float-chip.pos { color: #7ef0b8; }
+  .float-chip.neg { color: #ff9494; }
+  @keyframes floatUp {
+    0% { opacity: 0; transform: translateY(8px) scale(0.92); }
+    15% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-28px) scale(0.96); }
+  }
+
+  /* Speed bar */
+  .speedbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    width: 100%;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+  .speedbar button {
+    padding: 7px 12px;
+    font-size: 12px;
+  }
+  .speedbar button.active {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-color: var(--accent);
+    font-weight: 800;
+  }
+
+  /* LIVE SCENE VIEWPORT */
+  .scene-card {
+    padding: 0;
+    overflow: hidden;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .scene-viewport {
+    position: relative;
+    width: 100%;
+    height: 280px;
+    background: #102433;
+    overflow: hidden;
+  }
+  #sceneCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .scene-avatar-anchor {
+    position: absolute;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 132px;
+    height: 148px;
+    pointer-events: none;
+    filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.45));
+    transition: transform 0.35s ease;
+  }
+  .scene-avatar-anchor.bob {
+    animation: avatarBob 2.4s ease-in-out infinite;
+  }
+  @keyframes avatarBob {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-5px); }
+  }
+  .scene-overlay-text {
+    position: absolute;
+    left: 18px;
+    bottom: 16px;
+    max-width: 44%;
+    background: rgba(10, 20, 28, 0.72);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    padding: 12px 15px;
+  }
+  .scene-overlay-text h2 {
+    font-size: 22px;
+    margin: 4px 0 3px;
+  }
+  .scene-overlay-text p {
+    margin: 0;
+    font-size: 12px;
+    color: #d6e7e5;
+  }
+  .scene-season-chip {
+    position: absolute;
+    right: 16px;
+    top: 14px;
+    background: rgba(10, 20, 28, 0.68);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  /* Main game grid */
+  .game-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 16px;
+    align-items: start;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .stat-tile {
+    background: rgba(9, 19, 27, 0.64);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 12px;
+  }
+  .stat-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 7px;
+  }
+  .meter {
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    margin-bottom: 6px;
+  }
+  .meter-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--accent);
+    transition: width 0.35s ease, background 0.35s ease;
+    box-shadow: 0 0 12px rgba(108, 224, 167, 0.35);
+  }
+  .stat-tile small {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.35;
+    display: block;
+  }
+
+  /* Semester strip */
+  .sem-strip {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .sem-box {
+    text-align: center;
+    padding: 7px 4px;
+    border-radius: 9px;
+    background: rgba(9, 19, 27, 0.65);
+    border: 1px solid var(--line);
+    font-size: 11px;
+  }
+  .sem-box strong {
+    display: block;
+    font-size: 13px;
+    margin-top: 2px;
+    color: var(--accent);
+  }
+  .sem-box.active {
+    border-color: var(--accent);
+    background: rgba(108, 224, 167, 0.12);
+  }
+
+  /* Manual Actions */
+  .actions-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .action-pill {
+    font-size: 12px;
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--line);
+  }
+  .action-pill:hover:not(:disabled) {
+    background: rgba(108, 224, 167, 0.16);
+    border-color: var(--accent);
+  }
+
+  /* Life Journal */
+  .filter-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .filter-chip {
+    font-size: 11px;
+    padding: 5px 10px;
+    border-radius: 999px;
+  }
+  .filter-chip.active {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-color: var(--accent);
+    font-weight: 700;
+  }
+  .journal-list {
+    max-height: 490px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+  .journal-item {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 10px 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+  .journal-item:first-child {
+    background: rgba(108, 224, 167, 0.07);
+    border-radius: 10px;
+  }
+  .j-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-top: 5px;
+    flex-shrink: 0;
+  }
+  .j-meta {
+    display: block;
+    font-size: 10.5px;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+
+  /* Modal Overlay (Decision Choices & Reset) */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(4, 10, 15, 0.72);
+    backdrop-filter: blur(8px);
+    display: grid;
+    place-items: center;
+    padding: 16px;
+  }
+  .modal-card {
+    width: 100%;
+    max-width: 520px;
+    background: linear-gradient(160deg, #172a38, #0f1d28);
+    border: 1px solid var(--line-strong);
+    border-radius: 22px;
+    padding: 24px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+  }
+  .choice-option {
+    width: 100%;
+    text-align: left;
+    padding: 14px 16px;
+    margin-top: 10px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .choice-option strong { font-size: 14px; color: var(--text); }
+  .choice-option small { font-size: 12px; color: var(--accent); font-weight: 500; }
+
+  /* Report Card & Outcome */
+  .report-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 22px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #1c4a47, #112633);
+    border: 1px solid var(--line-strong);
+    margin-bottom: 18px;
+  }
+  .gpa-ring {
+    width: 112px;
+    height: 112px;
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .gpa-ring span {
+    position: absolute;
+    text-align: center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+  }
+  .gpa-ring span small {
+    display: block;
+    font-size: 10px;
+    color: var(--muted);
+    font-family: 'Inter', sans-serif;
+  }
+  .years-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .year-card {
+    background: rgba(9, 19, 27, 0.65);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .ach-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 18px;
+  }
+  .ach-badge {
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: rgba(240, 182, 77, 0.14);
+    border: 1px solid rgba(240, 182, 77, 0.35);
+    color: #ffd98a;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .epilogue-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .epilogue-card {
+    background: rgba(9, 19, 27, 0.68);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 18px;
+  }
+  .epilogue-card p {
+    margin: 6px 0 0;
+    color: #d6e4e6;
+    font-size: 13.5px;
+    line-height: 1.65;
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .setup-hero, .game-grid { grid-template-columns: 1fr; }
+    .avatar-stage { position: static; }
+    .choice-grid { grid-template-columns: repeat(2, 1fr); }
+    .field-row { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .choice-grid, .focus-grid, .stats-grid, .years-grid, .epilogue-grid { grid-template-columns: 1fr; }
+    .sem-strip { grid-template-columns: repeat(4, 1fr); }
+    .scene-viewport { height: 240px; }
+    .scene-overlay-text { max-width: 62%; padding: 9px 11px; }
+    .scene-overlay-text h2 { font-size: 18px; }
+    .scene-avatar-anchor { width: 106px; height: 118px; bottom: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- TOP HEADER -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">🎓</div>
+      <div>
+        <h1>PLASS Life Simulator</h1>
+        <small>Lifetime Edition · One life. Countless possibilities.</small>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button id="muteBtn" class="btn-ghost" title="Toggle Audio">🔊 Audio On</button>
+      <button id="exportBtn" class="btn-ghost" title="Export Save JSON" hidden>⬇ Export</button>
+      <button id="importBtn" class="btn-ghost" title="Import Save JSON">⬆ Import</button>
+      <input id="importFile" type="file" accept="application/json" hidden>
+    </div>
+  </header>
+
+  <!-- SETUP SCREEN -->
+  <section id="setup" class="card">
+    <div class="setup-hero">
+      <aside class="avatar-stage">
+        <div class="eyebrow">Live Preview</div>
+        <div class="avatar-preview-frame" id="setupAvatar"></div>
+        <h3 id="previewName" style="margin:0">Alex</h3>
+        <div class="muted" id="previewSub" style="font-size:12px;margin-top:4px">Intellectual · Arts & Humanities</div>
+        <div class="pill-row" style="justify-content:center;margin-top:12px" id="previewBadges"></div>
+      </aside>
+
+      <div>
+        <div class="eyebrow">New Journey</div>
+        <h2 style="font-size:28px;margin-top:4px">Begin your life</h2>
+        <p class="muted" style="margin-top:0;font-size:14px">You're 18 and ready to start college. Choose your degree, personality, and extra focus—then navigate education, adulthood, retirement and your legacy at age 85.</p>
+
+        <div class="field-row">
+          <div>
+            <label class="input-label" for="nm">Name</label>
+            <input id="nm" type="text" maxlength="40" value="Alex">
+          </div>
+          <div>
+            <label class="input-label" for="sex">Sex</label>
+            <select id="sex"><option>Female</option><option>Male</option></select>
+          </div>
+          <div>
+            <label class="input-label" for="orientation">Orientation</label>
+            <select id="orientation"><option>Straight</option><option>LGBTQ+</option></select>
+          </div>
+        </div>
+
+        <label class="input-label" for="degree">Field of Study (4 Years)</label>
+        <select id="degree" style="margin-bottom:18px"></select>
+
+        <label class="input-label">Personality</label>
+        <div class="choice-grid" id="personalityGrid"></div>
+
+        <label class="input-label">Other Activities — Choose Your Focus</label>
+        <div class="focus-grid" id="focusGrid"></div>
+
+        <div class="setup-actions">
+          <button id="start" class="btn-primary" style="padding:13px 24px;font-size:15px">Begin Journey</button>
+          <button id="resume" hidden>Continue Saved Life</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN GAME SCREEN -->
+  <div id="game" hidden>
+    <section class="card hud-bar">
+      <div class="hud-identity">
+        <div class="hud-portrait" id="hudPortrait"></div>
+        <div class="hud-meta">
+          <h2 id="who"></h2>
+          <div class="pill-row">
+            <span class="pill accent" id="clockAge">Age 18</span>
+            <span class="pill" id="clockTerm">Year 1 · Sem 1</span>
+            <span class="pill" id="clockDay">Day 1 · 07:00</span>
+            <span class="pill" id="clockDegree"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-wallet-wrap">
+        <div class="float-layer" id="floatLayer"></div>
+        <div class="eyebrow">Available Funds</div>
+        <div class="wallet-val" id="wallet">$2,500</div>
+        <small class="muted" id="debtNote" style="font-size:11px"></small>
+      </div>
+
+      <div class="speedbar">
+        <span class="eyebrow" style="margin-right:4px">Time Control</span>
+        <button data-speed="0">⏸ Pause</button>
+        <button data-speed="1000">▶ 1×</button>
+        <button data-speed="180">▶▶ 10×</button>
+        <button data-speed="35">▶▶▶ 100×</button>
+        <button id="lifeAuto">Auto Life</button><button id="nextYear">Next Year</button><button id="nextDayBtn">⏭ Next Day</button>
+        <button id="restart" class="btn-danger" style="margin-left:auto">New Life</button>
+      </div>
+    </section>
+
+    <!-- LIVE CAMPUS SCENE -->
+    <section class="card scene-card">
+      <div class="scene-viewport" id="sceneViewport">
+        <canvas id="sceneCanvas"></canvas>
+        <div class="scene-avatar-anchor bob" id="sceneAvatar"></div>
+        <div class="scene-season-chip" id="seasonChip">🍂 Autumn · Morning</div>
+        <div class="scene-overlay-text">
+          <div class="eyebrow" id="sceneEyebrow">Current Activity</div>
+          <h2 id="sceneTitle">Class</h2>
+          <p id="sceneDetail">Building knowledge for Semester 1</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="game-grid">
+      <!-- LEFT: ACADEMICS, STATS, ACTIONS -->
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <section class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <h2>Academic Progress</h2>
+            <span class="pill accent" id="gradePill">Current: B</span>
+          </div>
+          <div class="meter" style="margin-top:8px">
+            <div class="meter-fill" id="semBar" style="width:10%"></div>
+          </div>
+          <small class="muted" id="semText"></small>
+          <div class="sem-strip" id="semStrip"></div>
+        </section>
+
+        <section class="card">
+          <h2>Life Meters</h2>
+          <div class="stats-grid" id="stats"></div>
+          <p class="muted" id="statusSummary" style="font-size:12px;margin:12px 0 0;line-height:1.55"></p>
+        </section>
+
+        <section class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <h2>Manual Actions</h2>
+            <small class="muted">Click any action to act now</small>
+          </div>
+          <div class="actions-grid" id="actions"></div>
+        </section>
+      </div>
+
+      <!-- RIGHT: FILTERABLE LIFE JOURNAL -->
+      <section class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+          <h2 style="margin:0">Life Journal</h2>
+          <span class="pill" id="logCount">0 entries</span>
+        </div>
+        <div class="filter-row" id="journalFilters"></div>
+        <div class="journal-list" id="journal"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- COLLEGE REPORT CARD -->
+  <section id="ending" class="card" hidden></section>
+
+  <!-- THE NEXT CHAPTER (EPILOGUE) -->
+  <section id="outcomePage" class="card" hidden></section>
+</div>
+
+<!-- DECISION / MODAL OVERLAY -->
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal-card" id="modalCard"></div>
+</div>
+
+<script>
+// ─── UTILITIES & CONSTANTS ───────────────────────────────────────────────────
+const $ = id => document.getElementById(id);
+const SAVE_KEY = 'plass-lifetime-v4';
+const LEGACY_KEY = 'plass-college-v3';
+
+const PERSONALITIES = [
+  { id: 'Intellectual', icon: '📚', desc: 'Shy, nerdy & studious', badge: '+Study · +Grades', color: '#64a6ff' },
+  { id: 'Social Butterfly', icon: '✨', desc: 'Outgoing & sociable', badge: '+Social · +Romance', color: '#f48fb1' },
+  { id: 'Ambitious', icon: '🚀', desc: 'Career-driven founder', badge: '+Career · +Promo', color: '#f0b64d' },
+  { id: 'Romantic', icon: '💖', desc: 'Relationship oriented', badge: '+Bond · +Family', color: '#ff8a9e' },
+  { id: 'Adventurer', icon: '🧭', desc: 'Spontaneous risk-taker', badge: '+Thrill · +Events', color: '#6ce0a7' },
+  { id: 'Practical', icon: '🛡️', desc: 'Financially cautious', badge: '-Expenses · +Save', color: '#7cc7c4' }
+];
+
+const FOCUSES = [
+  { id: 'Job', icon: '💼', desc: 'Earn steady income and build work experience.', badge: '+$19/hr Part-Time' },
+  { id: 'Internship', icon: '🗂️', desc: 'Accelerate career skills & connections.', badge: '+Career · +$10/hr' },
+  { id: 'Dating', icon: '💞', desc: 'Meet people and prioritize relationships.', badge: '1.5× Meet Rate' },
+  { id: 'Startup', icon: '⚡', desc: 'Launch a business and chase revenue.', badge: 'Startup Equity' }
+];
+
+const DEGREES = [
+  ['Arts & Humanities', 4, 'Creative professional', 45000, '#e58f65'],
+  ['STEM', 4, 'Technical professional', 72000, '#58b4e3'],
+  ['Business & Finance', 4, 'Business analyst', 58000, '#f0b64d'],
+  ['Politics & Government', 4, 'Public service worker', 55000, '#8d99f0'],
+  ['Medicine & Health Sciences', 4, 'Healthcare worker', 48000, '#6ce0a7'],
+  ['Education & Social Sciences', 4, 'Education assistant', 42000, '#f48fb1']
+];
+
+const CATEGORIES = ['All', 'School', 'Career', 'Money', 'Romance'];
+const CAT_COLORS = { School: '#7db4ff', Career: '#f0b64d', Money: '#6ce0a7', Romance: '#f48fb1', General: '#98b2bc' };
+
+const money = x => Math.round(x).toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+const clamp = x => Math.max(0, Math.min(100, x));
+const age = () => 18 + Math.floor((s?.day || 0) / 365);
+
+// ─── SYNTHESIZED WEB AUDIO ───────────────────────────────────────────────────
+let audioCtx = null, muted = false;
+function tone(freq = 520, dur = 0.08, type = 'sine', gain = 0.04) {
+  if (muted || s?.fastLife) return;
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.value = freq;
+    g.gain.setValueAtTime(gain, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+    osc.connect(g); g.connect(audioCtx.destination);
+    osc.start(); osc.stop(audioCtx.currentTime + dur);
+  } catch {}
+}
+const sfxClick = () => tone(520, 0.05, 'triangle', 0.025);
+const sfxChime = () => { tone(587, 0.14, 'sine', 0.04); setTimeout(() => tone(880, 0.22, 'sine', 0.035), 90); };
+const sfxWarn = () => tone(240, 0.16, 'sawtooth', 0.025);
+
+$('muteBtn').onclick = () => {
+  muted = !muted;
+  $('muteBtn').textContent = muted ? '🔇 Muted' : '🔊 Audio On';
+};
+
+// ─── SVG AVATAR GENERATOR ────────────────────────────────────────────────────
+function avatarSVG({ sex = 'Female', accent = '#6ce0a7', energy = 85, happy = 75, activity = 'Class', glasses = false }) {
+  const skin = sex === 'Female' ? '#f3cbb2' : '#e6b89c';
+  const hair = sex === 'Female' ? '#2c2233' : '#262129';
+  const tired = energy < 30;
+  const smiling = happy >= 60;
+  const sleeping = activity === 'Sleep';
+  const mouth = sleeping
+    ? `<circle cx="60" cy="64" r="3" fill="#8b4f4f"/>`
+    : smiling
+      ? `<path d="M51 62 Q60 70 69 62" stroke="#7c3f44" stroke-width="2.6" fill="none" stroke-linecap="round"/>`
+      : `<path d="M52 66 Q60 62 68 66" stroke="#7c3f44" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+  const eyes = sleeping
+    ? `<path d="M45 50 Q50 54 55 50 M65 50 Q70 54 75 50" stroke="#231c26" stroke-width="2.5" fill="none" stroke-linecap="round"/>`
+    : `<circle cx="50" cy="50" r="3.4" fill="#1e1b24"/><circle cx="70" cy="50" r="3.4" fill="#1e1b24"/>
+       <circle cx="51" cy="49" r="1.1" fill="#fff"/><circle cx="71" cy="49" r="1.1" fill="#fff"/>
+       ${tired ? `<path d="M44 55 Q50 57 56 55 M64 55 Q70 57 76 55" stroke="rgba(80,45,60,0.45)" stroke-width="2" fill="none"/>` : ''}`;
+  const hairBack = sex === 'Female'
+    ? `<path d="M27 52 C27 20, 93 20, 93 52 L96 86 C86 92, 34 92, 24 86 Z" fill="${hair}"/>`
+    : `<path d="M31 46 C31 20, 89 20, 89 46 L86 52 L34 52 Z" fill="${hair}"/>`;
+  const prop = activity === 'Study' || activity === 'Class'
+    ? `<rect x="34" y="102" width="52" height="26" rx="4" fill="#2c4e63" stroke="${accent}" stroke-width="2"/><line x1="60" y1="102" x2="60" y2="128" stroke="#9ad4e3" stroke-width="1.5"/>`
+    : activity === 'Work' || activity === 'Part-time work' || activity === 'Startup work' || activity === 'Internship'
+      ? `<rect x="36" y="104" width="48" height="24" rx="4" fill="#1e2f3c" stroke="#9ec4d0" stroke-width="1.8"/><circle cx="60" cy="116" r="3" fill="${accent}"/>`
+      : activity === 'Gym'
+        ? `<line x1="20" y1="112" x2="100" y2="112" stroke="#b9cbd0" stroke-width="4" stroke-linecap="round"/><rect x="16" y="102" width="10" height="20" rx="3" fill="${accent}"/><rect x="94" y="102" width="10" height="20" rx="3" fill="${accent}"/>`
+        : activity === 'Date'
+          ? `<path d="M60 118 C60 118 46 108 46 100 C46 94 55 92 60 98 C65 92 74 94 74 100 C74 108 60 118 60 118Z" fill="#ff7d9b"/>`
+          : '';
+  const glassSvg = glasses
+    ? `<rect x="41" y="43" width="17" height="13" rx="4" fill="rgba(255,255,255,0.12)" stroke="#e6f4f1" stroke-width="2"/>
+       <rect x="62" y="43" width="17" height="13" rx="4" fill="rgba(255,255,255,0.12)" stroke="#e6f4f1" stroke-width="2"/>
+       <line x1="58" y1="49" x2="62" y2="49" stroke="#e6f4f1" stroke-width="2"/>`
+    : '';
+  return `<svg viewBox="0 0 120 140" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="60" cy="133" rx="34" ry="6" fill="rgba(0,0,0,0.28)"/>
+    ${hairBack}
+    <path d="M26 132 C26 96, 40 84, 60 84 C80 84, 94 96, 94 132 Z" fill="${accent}"/>
+    <path d="M46 86 L60 104 L74 86 Z" fill="rgba(255,255,255,0.88)"/>
+    <rect x="52" y="74" width="16" height="16" rx="6" fill="${skin}"/>
+    <circle cx="60" cy="52" r="26" fill="${skin}"/>
+    <ellipse cx="42" cy="58" rx="4.5" ry="2.6" fill="rgba(244,125,140,0.38)"/>
+    <ellipse cx="78" cy="58" rx="4.5" ry="2.6" fill="rgba(244,125,140,0.38)"/>
+    <path d="M33 44 C36 22, 84 22, 87 44 C78 36, 42 36, 33 44 Z" fill="${hair}"/>
+    ${eyes}${glassSvg}${mouth}${prop}
+  </svg>`;
+}
+
+// ─── STATE & SETUP UI ────────────────────────────────────────────────────────
+let s = null, auto = false, timer = null, activeFilter = 'All';
+let selectedPersonality = 'Intellectual', selectedFocus = 'Job';
+let sceneParticles = [];
+
+function initSetup() {
+  DEGREES.forEach((d, i) => $('degree').add(new Option(`${d[0]} · 4 years`, i)));
+  const pGrid = $('personalityGrid');
+  PERSONALITIES.forEach(p => {
+    const el = document.createElement('button');
+    el.type = 'button';
+    el.className = 'select-card' + (p.id === selectedPersonality ? ' selected' : '');
+    el.innerHTML = `<div class="card-top"><span>${p.icon}</span><span>${p.id}</span></div><small>${p.desc}</small><span class="badge">${p.badge}</span>`;
+    el.onclick = () => {
+      sfxClick();
+      selectedPersonality = p.id;
+      [...pGrid.children].forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+      updateSetupPreview();
+    };
+    pGrid.append(el);
+  });
+  const fGrid = $('focusGrid');
+  FOCUSES.forEach(f => {
+    const el = document.createElement('button');
+    el.type = 'button';
+    el.className = 'select-card' + (f.id === selectedFocus ? ' selected' : '');
+    el.innerHTML = `<div class="card-top"><span>${f.icon}</span><span>${f.id}</span></div><small>${f.desc}</small><span class="badge">${f.badge}</span>`;
+    el.onclick = () => {
+      sfxClick();
+      selectedFocus = f.id;
+      [...fGrid.children].forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+      updateSetupPreview();
+    };
+    fGrid.append(el);
+  });
+  $('nm').oninput = updateSetupPreview;
+  $('sex').onchange = updateSetupPreview;
+  $('degree').onchange = updateSetupPreview;
+  updateSetupPreview();
+
+  const fRow = $('journalFilters');
+  CATEGORIES.forEach(cat => {
+    const b = document.createElement('button');
+    b.className = 'filter-chip' + (cat === 'All' ? ' active' : '');
+    b.textContent = cat;
+    b.onclick = () => {
+      sfxClick();
+      activeFilter = cat;
+      [...fRow.children].forEach(x => x.classList.toggle('active', x === b));
+      renderJournal();
+    };
+    fRow.append(b);
+  });
+
+  // Check saved life
+  const saved = loadSave();
+  if (saved && !saved.ended) {
+    $('resume').hidden = false;
+    $('resume').textContent = `Continue: ${saved.name} (Day ${saved.day + 1})`;
+    $('resume').onclick = () => { sfxChime(); s = saved; openGame(); setSpeed(1000); };
+  }
+}
+
+function updateSetupPreview() {
+  const deg = DEGREES[+$('degree').value || 0];
+  const nm = $('nm').value.trim() || 'Alex';
+  $('previewName').textContent = nm;
+  $('previewSub').textContent = `${selectedPersonality} · ${deg[0]}`;
+  $('setupAvatar').innerHTML = avatarSVG({
+    sex: $('sex').value,
+    accent: deg[4],
+    glasses: selectedPersonality === 'Intellectual'
+  });
+  $('previewBadges').innerHTML = `<span class="pill accent">Focus: ${selectedFocus}</span><span class="pill">${money(deg[3])}/yr base</span>`;
+}
+
+// ─── PERSISTENCE ─────────────────────────────────────────────────────────────
+function save() {
+  if (!s) return;
+  try {
+    localStorage.setItem(SAVE_KEY, JSON.stringify({ v: 3, savedAt: Date.now(), state: {...s, fastLife:false} }));
+  } catch {}
+}
+function loadSave() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(SAVE_KEY) || localStorage.getItem(LEGACY_KEY) || 'null');
+    if (!raw) return null;
+    return raw.state || raw;
+  } catch { return null; }
+}
+
+$('exportBtn').onclick = () => {
+  if (!s) return;
+  const blob = new Blob([JSON.stringify({ v: 3, savedAt: Date.now(), state: {...s, fastLife:false} }, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `plass-${(s.name || 'life').toLowerCase().replace(/\W+/g, '-')}-day${s.day + 1}.json`;
+  a.click();
+  sfxClick();
+};
+$('importBtn').onclick = () => $('importFile').click();
+$('importFile').onchange = e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      s = parsed.state || parsed;
+      if (!s || typeof s.day !== 'number') throw new Error('Invalid');
+      save(); openGame(); sfxChime();
+    } catch { showToastModal('Import Failed', 'That file is not a valid PLASS Life Simulator save.'); }
+  };
+  reader.readAsText(file);
+};
+
+// ─── SIMULATION CORE ─────────────────────────────────────────────────────────
+function log(text, cat = 'General') {
+  s.log.unshift({
+    age: age(), day: s.day, hour: s.hour, text, cat
+  });
+  if (s.log.length > 160) s.log.length = 160;
+}
+
+function addFloat(text, isPos = true) {
+  if (s.fastLife) return;
+  const el = document.createElement('div');
+  el.className = 'float-chip ' + (isPos ? 'pos' : 'neg');
+  el.textContent = text;
+  $('floatLayer').append(el);
+  setTimeout(() => el.remove(), 1450);
+}
+
+function start() {
+  sfxChime();
+  s = {
+    name: $('nm').value.trim() || 'Alex',
+    sex: $('sex').value,
+    orientation: $('orientation').value,
+    person: selectedPersonality,
+    focus: selectedFocus,
+    career: 0, stage: 'Single', degree: +$('degree').value,
+    day: 0, hour: 7, cash: 2500, energy: 85, health: 80, happy: 75, social: 50,
+    credits: 0, graduated: false, job: 'Student', salary: 0,
+    partner: '', partnerSex: '', bond: 0, married: false, children: 0, pregnant: -1,
+    business: '', log: [], ended: false, lastActivity: 'Class',
+    familySupport: [0, 350, 650, 1000, 1500][Math.floor(Math.random() * 5)],
+    grant: 300, scholarship: 0, income: 0, expenses: 0, studentDebt: 0,
+    startupRevenue: 0, marriageQuality: 70, divorces: 0, housing: 'Stable',
+    grades: [], termStudy: 0, termDays: 0, jobNote: 'Building experience',
+    boss: 70, leisure: 80, pendingChoice: null, choicesSeen: 0
+  };
+  s.grant = s.familySupport <= 350 ? 900 : 300;
+  log(`Started college majoring in ${DEGREES[s.degree][0]} (Focus: ${s.focus}).`, 'School');
+  openGame();
+  setSpeed(1000);
+}
+
+function openGame() {
+  s.sex ??= 'Female'; s.orientation ??= 'Straight';
+  s.familySupport ??= 650; s.grant ??= 300; s.scholarship ??= 0;
+  s.income ??= 0; s.expenses ??= 0; s.studentDebt ??= 0;
+  s.startupRevenue ??= 0; s.marriageQuality ??= 70; s.divorces ??= 0;
+  s.housing ??= 'Stable'; s.grades ??= []; s.termStudy ??= 0; s.termDays ??= 0;
+  s.jobNote ??= 'Building experience'; s.boss ??= 70; s.leisure ??= 80;
+  s.focus ??= 'Job'; s.career ??= 0; s.lastActivity ??= 'Class';
+  s.stage ??= s.married ? 'Married' : s.partner ? 'Dating' : 'Single';
+
+  $('setup').hidden = true; $('ending').hidden = true; $('outcomePage').hidden = true;
+  $('game').hidden = false; $('exportBtn').hidden = false;
+  lifetimeInit(); render();
+}
+
+function plan(h) {
+  if (h < 7 || h >= 23) return 'Sleep';
+  if (h === 7 || h === 12 || h === 18) return 'Eat';
+  if (s.day % 7 < 5 && h >= 8 && h < 10 && !s.collegeDone) return 'Class';
+  if (s.day % 7 < 5 && h >= 8 && h < 17 && s.salary) return 'Work';
+  if (h === 19) return 'Gym';
+  if (h === 17 && s.person === 'Adventurer' && s.day % 7 === 5) return 'Socialize';
+  if (h === 20) return s.focus === 'Dating' || ['Social Butterfly', 'Romantic'].includes(s.person) ? 'Socialize' : s.collegeDone ? 'Relax' : 'Study';
+  if (h === 21 && s.partner) return 'Date';
+  if (h >= 14 && h < (s.focus === 'Job' ? 18 : 17) && !s.collegeDone && s.day % 7 < 5) {
+    return ({ Job: 'Part-time work', Internship: 'Internship', Dating: s.partner ? 'Date' : 'Socialize', Startup: 'Startup work' })[s.focus];
+  }
+  if (s.energy < 25) return 'Sleep';
+  if (s.cash < 100 && h >= 10 && h < 18 && s.day % 7 >= 5) return 'Part-time work';
+  return s.person === 'Intellectual' && !s.collegeDone ? 'Study' : s.person === 'Ambitious' && s.salary ? 'Work' : s.person === 'Social Butterfly' ? 'Socialize' : 'Relax';
+}
+
+function meetSomeone(a) {
+  if (s.partner) return;
+  const places = {
+    'Class': ['in class', .006], 'Study': ['at the library', .004], 'Work': ['at work', .008],
+    'Part-time work': ['at a part-time job', .008], 'Internship': ['during an internship', .009],
+    'Startup work': ['at a networking event', .007], 'Gym': ['at the gym', .006],
+    'Eat': ['at a café', .002], 'Party': ['at a party', .045], 'Socialize': ['through mutual friends', .035],
+    'Relax': ['on a dating app', .002]
+  };
+  const p = places[a]; if (!p) return;
+  const factor = ({ Intellectual: .7, 'Social Butterfly': 1.5, Ambitious: 1, Romantic: 1.4, Adventurer: 1.2, Practical: .8 }[s.person] || 1) * (s.focus === 'Dating' ? 1.5 : 1);
+  if (Math.random() >= p[1] * factor) return;
+  const partnerSex = s.orientation === 'Straight'
+    ? (s.sex === 'Female' ? 'Male' : 'Female')
+    : (Math.random() < .75 ? s.sex : (s.sex === 'Female' ? 'Male' : 'Female'));
+  const names = partnerSex === 'Female'
+    ? ['Emma', 'Olivia', 'Sophia', 'Mia', 'Isabella', 'Avery', 'Chloe', 'Amelia']
+    : ['Liam', 'Noah', 'Oliver', 'James', 'Lucas', 'Ethan', 'Benjamin', 'Leo'];
+  s.partnerSex = partnerSex;
+  s.partner = names[Math.floor(Math.random() * names.length)];
+  s.meetingPlace = p[0]; s.bond = 15; s.stage = 'Casual dating';
+  log(`Met ${s.partner} ${p[0]} and began casual dating!`, 'Romance');
+  sfxChime();
+}
+
+function act(a, manual = false) {
+  if (s.ended) return;
+  s.lastActivity = a;
+  meetSomeone(a);
+  const beforeCash = s.cash;
+  s.energy -= 3; s.happy -= .35; s.social -= .25;
+
+  switch (a) {
+    case 'Sleep': s.energy += 16; s.health += .4; break;
+    case 'Eat': s.cash -= 6; s.energy += 7; s.health += 1; break;
+    case 'Class': s.termStudy += s.energy < 25 ? .45 : 1.05; s.energy -= 3; break;
+    case 'Study': s.termStudy += s.person === 'Intellectual' ? 1.45 : .75; s.energy -= 3; break;
+    case 'Party':
+      s.cash -= 45 + Math.round(Math.random() * 65);
+      s.energy -= 14; s.health = clamp(s.health - 4); s.leisure = clamp(s.leisure - 10); s.happy += 8;
+      if (Math.random() < .11) {
+        s.health = clamp(s.health - 10); s.leisure = clamp(s.leisure - 12);
+        log('Late-night party got out of hand — health took a hit.', 'General');
+      } else log('Stayed out partying and overspent.', 'Money');
+      break;
+    case 'Recovery':
+      s.leisure = clamp(s.leisure + 8); s.health += 3; s.cash -= 10;
+      log('Took time to recover and rebuild healthier habits.', 'General');
+      break;
+    case 'Gym': s.leisure = clamp(s.leisure + 1.2); s.health += 2.2; s.energy -= 6; s.happy += 2; break;
+    case 'Internship': s.cash += 10; s.career = clamp(s.career + .18); s.energy -= 4; break;
+    case 'Startup work':
+      s.career = clamp(s.career + .22); s.cash += Math.random() < .22 ? 28 : 0; s.energy -= 4;
+      if (!s.business && s.career > 30 && Math.random() < .004) {
+        s.business = 'Independent startup';
+        log('Launched an independent startup!', 'Career'); sfxChime();
+      }
+      if (s.business) {
+        let profit = Math.round(Math.random() * 190 - 45);
+        if (Math.random() < .0035) {
+          profit += 5000 + Math.round(Math.random() * 18000);
+          log(`Startup landed a major customer (+${money(profit)})!`, 'Career'); sfxChime();
+        }
+        s.cash += profit; s.startupRevenue += profit;
+      }
+      break;
+    case 'Part-time work': s.career = clamp(s.career + .12); s.cash += 19; s.energy -= 4; break;
+    case 'Work':
+      s.boss = clamp(s.boss + (s.energy < 25 ? -3 : s.energy < 45 ? -1 : .25));
+      if (s.boss < 15) {
+        log('Lost job after repeated performance concerns.', 'Career'); sfxWarn();
+        s.salary = 0; s.job = 'Unemployed'; s.jobNote = 'Fired — seeking employment'; s.career = clamp(s.career - 18);
+        break;
+      }
+      s.jobNote = s.boss < 35 ? 'At risk of being fired' : s.boss < 55 ? 'Boss unhappy' : s.boss > 85 ? 'Boss impressed' : 'Steady performance';
+      s.career = clamp(s.career + .1);
+      if (Math.random() < ({ Intellectual: .0004, 'Social Butterfly': .0005, Ambitious: .0007, Romantic: .0003, Adventurer: .0004, Practical: .0005 }[s.person] || .00035)) {
+        s.salary *= 1.12; s.jobNote = 'Recently promoted';
+        log(`Promoted! Salary raised to ${money(s.salary)}/yr.`, 'Career'); sfxChime();
+      }
+      s.cash += s.salary / 2080; s.energy -= 4;
+      break;
+    case 'Socialize':
+      s.cash -= s.person === 'Practical' ? 2 : 5;
+      s.leisure = clamp(s.leisure + 2.2); s.social += 9; s.happy += 3;
+      break;
+    case 'Date':
+      if (s.partner) {
+        if (!s.married && Math.random() < .0028) {
+          log(`Broke up with ${s.partner}.`, 'Romance'); sfxWarn();
+          s.partner = ''; s.bond = 0; s.stage = 'Break-up'; break;
+        }
+        s.bond = clamp(s.bond + (s.person === 'Romantic' ? 6 : 4));
+        if (s.bond >= 65 && s.stage === 'Casual dating') {
+          s.stage = 'Committed relationship';
+          log(`Entered a committed relationship with ${s.partner}!`, 'Romance'); sfxChime();
+        }
+        s.happy += 5; s.social += 5; s.cash -= 6;
+        if (!s.married && s.bond >= 85 && s.day > 180 && Math.random() < .0016) {
+          s.married = true; s.stage = 'Married'; s.marriageQuality = 60 + Math.random() * 35;
+          log(`Married ${s.partner}!`, 'Romance'); sfxChime();
+        }
+        if (s.married) {
+          s.marriageQuality = clamp(s.marriageQuality + (s.cash < 0 ? -1 : .3) + (Math.random() - .5) * 4);
+          if (s.marriageQuality < 35 && Math.random() < .02) {
+            log(`Marriage with ${s.partner} ended in divorce.`, 'Romance'); sfxWarn();
+            s.married = false; s.divorces++; s.partner = ''; s.bond = 0; s.stage = 'Divorced'; break;
+          }
+        }
+        if (age() < 45 && s.bond > 65 && s.partnerSex && s.partnerSex !== s.sex && s.pregnant < 0 && s.children < 2 && Math.random() < .0006) {
+          s.pregnant = s.day;
+          log('Expecting a child!', 'Romance'); sfxChime();
+        }
+      }
+      break;
+    case 'Marry':
+      if (s.partner && s.bond >= 75 && !s.married) {
+        s.married = true; s.stage = 'Married';
+        log(`Married ${s.partner}!`, 'Romance'); sfxChime();
+      }
+      break;
+    case 'Apply for job':
+      if (s.collegeDone && !s.salary && age()<65) {
+        s.job = s.graduated ? DEGREES[s.degree][2] : "Entry-level professional"; s.salary = s.graduated ? DEGREES[s.degree][3] : 32000; s.boss = 70; s.jobNote = 'Started a new job';
+        log(`Accepted a job as ${s.job} (${money(s.salary)}/yr).`, 'Career'); sfxChime();
+      }
+      break;
+    case 'Launch Startup':
+      if (!s.business) {
+        s.business = 'Campus Startup';
+        log('Officially launched your Campus Startup!', 'Career'); sfxChime();
+      }
+      break;
+    case 'Restaurant':
+    case 'Software business':
+      if (!s.business && s.cash >= 15000) {
+        s.cash -= 15000; s.business = a;
+        log(`Opened a ${a}!`, 'Career'); sfxChime();
+      }
+      break;
+    default: s.happy += 3; s.energy += 2;
+  }
+
+  const delta = s.cash - beforeCash;
+  if (delta > 0) s.income += delta;
+  else s.expenses += -delta;
+  if (!s.fastLife && manual && Math.abs(delta) >= 1) addFloat((delta > 0 ? '+' : '-') + money(Math.abs(delta)), delta > 0);
+  if (manual && (a === 'Class' || a === 'Study')) addFloat('+Study', true);
+
+  s.hour++;
+  if (s.hour === 24) {
+    s.hour = 0; s.day++; s.termDays++;
+    const livingCost = (s.person === 'Practical' ? 18 : s.person === 'Adventurer' ? 27 : 22) + (s.kids || []).filter(k => s.day-k < 6570).length * 10 + (s.collegeDone ? 0 : 8);
+    s.cash -= livingCost; s.expenses += livingCost;
+
+    if (s.business) {
+      const biz = Math.round(Math.random() * 160 - 35);
+      s.cash += biz; if (biz > 0) s.income += biz; else s.expenses += -biz;
+    }
+    if (s.day % 30 === 0) {
+      let sup = s.familySupport + s.grant + s.scholarship;
+      if (s.familySupport) log(`Received ${money(s.familySupport)} family support.`, 'Money');
+      if (s.grant) log(`Received ${money(s.grant)} student grant.`, 'Money');
+      if (s.scholarship) log(`Received ${money(s.scholarship)} merit scholarship.`, 'Money');
+      if (s.partner && s.bond > 65 && Math.random() < .35) {
+        const gift = 100 + Math.floor(Math.random() * 200);
+        sup += gift; log(`${s.partner} contributed ${money(gift)} toward living costs.`, 'Romance');
+      }
+      s.cash += sup; s.income += sup;
+      addFloat('+' + money(sup), true);
+    }
+    if (s.pregnant >= 0 && s.day - s.pregnant >= 280) {
+      s.children++; (s.kids ||= []).push(s.day); s.pregnant = -1;
+      log('Welcomed a baby into the family!', 'Romance'); sfxChime();
+    }
+    if (s.collegeDone && s.salary && s.day % 365 === 0) {
+      s.salary *= 1.03; log('Annual 3% salary review.', 'Career');
+    }
+    if (!s.collegeDone && s.day % 182 === 0) finishTerm();
+    lifetimeDay();
+    if (!s.collegeDone && !s.fastLife && s.day > 15 && s.day % 45 === 0 && !s.ended && Math.random() < 0.72) triggerChoiceEvent();
+  }
+
+  for (const k of ['energy', 'health', 'happy', 'social']) s[k] = clamp(s[k]);
+  if (!s.fastLife && (manual || s.hour === 0 || s.ended)) render();
+}
+
+// ─── INTERACTIVE CHOICE EVENTS ───────────────────────────────────────────────
+function triggerChoiceEvent() {
+  const pool = [
+    {
+      title: 'Research Assistantship Offer',
+      eyebrow: 'Academic Opportunity',
+      body: 'A professor noticed your work and invites you to join a paid lab project this semester.',
+      options: [
+        { label: 'Accept the assistantship', preview: '+$850 cash · +8 Study · -10 Energy', fn: () => { s.cash += 850; s.termStudy += 8; s.energy = clamp(s.energy - 10); log('Accepted a research assistantship (+$850).', 'School'); } },
+        { label: 'Politely decline to protect rest', preview: '+12 Health · +10 Energy', fn: () => { s.health = clamp(s.health + 12); s.energy = clamp(s.energy + 10); log('Declined research offer to recharge.', 'General'); } }
+      ]
+    },
+    {
+      title: 'Seed Micro-Grant Pitch',
+      eyebrow: 'Entrepreneurship',
+      body: 'The campus incubator is awarding $2,500 micro-grants to bold student pitches.',
+      options: [
+        { label: 'Pitch a startup prototype', preview: '+$1,200 to $2,500 · +6 Career · -12 Energy', fn: () => { const g = Math.random() < 0.65 ? 2500 : 1200; s.cash += g; s.career = clamp(s.career + 6); s.energy = clamp(s.energy - 12); log(`Won a ${money(g)} incubator pitch grant!`, 'Career'); } },
+        { label: 'Skip and focus on classes', preview: '+6 Study · +5 Leisure', fn: () => { s.termStudy += 6; s.leisure = clamp(s.leisure + 5); log('Skipped the pitch to stay focused on coursework.', 'School'); } }
+      ]
+    },
+    {
+      title: 'Surprise Weekend Retreat',
+      eyebrow: 'Campus Life',
+      body: 'Your closest friends are renting a cabin up the coast this weekend.',
+      options: [
+        { label: 'Join the trip ($260)', preview: '-$260 · +18 Social · +16 Happy', fn: () => { s.cash -= 260; s.social = clamp(s.social + 18); s.happy = clamp(s.happy + 16); log('Went on a weekend cabin retreat with friends.', 'Romance'); } },
+        { label: 'Pick up extra shifts instead', preview: '+$240 · +4 Career · -8 Happy', fn: () => { s.cash += 240; s.career = clamp(s.career + 4); s.happy = clamp(s.happy - 8); log('Skipped the trip to earn extra cash.', 'Money'); } }
+      ]
+    },
+    {
+      title: 'Unexpected Laptop Repair',
+      eyebrow: 'Financial Crossroads',
+      body: 'Your laptop screen cracked right before midterms.',
+      options: [
+        { label: 'Pay for fast repair ($380)', preview: '-$380 · +6 Study', fn: () => { s.cash -= 380; s.termStudy += 6; log('Repaired laptop immediately for $380.', 'Money'); } },
+        { label: 'Use library computers this month', preview: '$0 · -4 Leisure · +4 Practicality', fn: () => { s.leisure = clamp(s.leisure - 4); s.cash += 0; log('Saved money by studying on library computers.', 'Money'); } }
+      ]
+    }
+  ];
+  const ev = pool[Math.floor(Math.random() * pool.length)];
+  setSpeed(0);
+  sfxChime();
+  const card = $('modalCard');
+  card.innerHTML = `<div class="eyebrow">${ev.eyebrow}</div><h2 style="margin-top:6px">${ev.title}</h2><p class="muted" style="font-size:14px;line-height:1.55">${ev.body}</p>`;
+  ev.options.forEach(opt => {
+    const b = document.createElement('button');
+    b.className = 'choice-option';
+    b.innerHTML = `<strong>${opt.label}</strong><small>${opt.preview}</small>`;
+    b.onclick = () => {
+      sfxClick();
+      opt.fn();
+      $('modalBackdrop').hidden = true;
+      render(); save();
+    };
+    card.append(b);
+  });
+  $('modalBackdrop').hidden = false;
+}
+
+function showToastModal(title, body) {
+  const card = $('modalCard');
+  card.innerHTML = `<div class="eyebrow">Notice</div><h2 style="margin-top:6px">${title}</h2><p class="muted">${body}</p>`;
+  const b = document.createElement('button');
+  b.className = 'btn-primary';
+  b.textContent = 'Got it';
+  b.onclick = () => { $('modalBackdrop').hidden = true; };
+  card.append(b);
+  $('modalBackdrop').hidden = false;
+}
+
+// ─── ACADEMICS & ENDINGS ─────────────────────────────────────────────────────
+function grade(n) {
+  return n >= 97 ? 'A+' : n >= 93 ? 'A' : n >= 90 ? 'A−' : n >= 87 ? 'B+' : n >= 83 ? 'B' : n >= 80 ? 'B−' : n >= 77 ? 'C+' : n >= 73 ? 'C' : n >= 70 ? 'C−' : n >= 67 ? 'D+' : n >= 60 ? 'D' : 'F';
+}
+function currentScore() {
+  return clamp(45 + Math.min(35, s.termStudy / Math.max(1, s.termDays) * 15) + s.health * .12 + s.leisure * .08 + (s.person === 'Intellectual' ? 5 : 0));
+}
+function finishTerm() {
+  const score = clamp(currentScore() + Math.random() * 16 - 8);
+  s.grades.push({ score, grade: grade(score) });
+  s.scholarship = score >= 90 ? 650 : score >= 83 ? 350 : 0;
+  if (s.scholarship) log(`Merit scholarship awarded: ${money(s.scholarship)}/month!`, 'Money');
+  if (score >= 60) s.credits += 15;
+  log(`Semester ${s.grades.length} completed — Grade ${grade(score)}`, 'School');
+  sfxChime();
+  s.termStudy = 0; s.termDays = 0;
+
+  if (s.grades.length >= 2 && s.grades.slice(-2).every(x => x.score < 60)) {
+    finishCollege('Dropped out after academic difficulties'); return;
+  }
+  if (s.cash < -18000) {
+    const aid = Math.min(12000, -s.cash - 5000);
+    s.cash += aid; s.studentDebt += aid;
+    log(`Emergency student loan approved: ${money(aid)}.`, 'Money');
+  }
+  if (s.grades.length === 8) {
+    s.graduated = s.credits >= 120;
+    finishCollege(s.graduated ? 'Graduated' : 'Completed four years without graduating');
+  }
+}
+
+function finishCollege(reason) {
+  s.endReason = reason; s.collegeDone = true; s.familySupport = s.grant = s.scholarship = 0;
+  log(reason, 'School'); save(); if (!s.fastLife) { setSpeed(0); renderReportCard(); }
+}
+
+function renderReportCard() {
+  $('game').hidden = true; $('setup').hidden = true; $('outcomePage').hidden = true;
+  const e = $('ending'); e.hidden = false;
+  const avg = s.grades.reduce((a, b) => a + b.score, 0) / Math.max(1, s.grades.length);
+  const gpa = (avg / 25).toFixed(2);
+  const circ = 2 * Math.PI * 46;
+  const dash = circ * Math.min(1, avg / 100);
+
+  const achs = [];
+  if (s.graduated) achs.push('🎓 Graduate');
+  if (avg >= 90) achs.push('🏆 Dean’s List');
+  if (s.cash >= 10000) achs.push('💰 Financially Savvy');
+  if (s.business) achs.push('🚀 Founder');
+  if (s.married) achs.push('💍 Married');
+  if (s.children > 0) achs.push('👨‍👩‍👧 Family Builder');
+  if (!achs.length) achs.push('🌱 Survivor');
+
+  let yearsHtml = '';
+  for (let y = 0; y < 4; y++) {
+    const terms = s.grades.slice(y * 2, y * 2 + 2);
+    const yGrade = terms.length ? grade(terms.reduce((a, b) => a + b.score, 0) / terms.length) : '—';
+    yearsHtml += `<div class="year-card"><h3>Year ${y + 1} — <span style="color:var(--accent)">${yGrade}</span></h3>
+      <small class="muted">${terms.length ? `${terms.length} of 2 semesters · ${terms.filter(x => x.score >= 60).length * 15} credits` : 'Not reached'}</small></div>`;
+  }
+
+  e.innerHTML = `
+    <div class="report-hero">
+      <div>
+        <div class="eyebrow">Academic Summary</div>
+        <h2 style="font-size:28px;margin-top:4px">College Report Card</h2>
+        <p class="muted" style="margin:0">${s.name} · ${DEGREES[s.degree][0]} · ${s.endReason}</p>
+        <div class="pill-row" style="margin-top:10px">
+          <span class="pill accent">${s.credits}/120 credits</span>
+          <span class="pill">Net Cash: ${money(s.cash)}</span>
+          <span class="pill">Loans: ${money(s.studentDebt || 0)}</span>
+        </div>
+      </div>
+      <div class="gpa-ring">
+        <svg width="112" height="112" style="transform:rotate(-90deg)">
+          <circle cx="56" cy="56" r="46" stroke="rgba(255,255,255,0.12)" stroke-width="10" fill="none"/>
+          <circle cx="56" cy="56" r="46" stroke="#6ce0a7" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="${dash} ${circ}"/>
+        </svg>
+        <span>${gpa}<small>GPA</small></span>
+      </div>
+    </div>
+    <div class="years-grid">${yearsHtml}</div>
+    <div class="eyebrow">Achievements Unlocked</div>
+    <div class="ach-row">${achs.map(a => `<span class="ach-badge">${a}</span>`).join('')}</div>
+    <button class="btn-primary" id="toOutcomeBtn">View The Next Chapter →</button>
+  `;
+  $('toOutcomeBtn').textContent = 'Continue into adulthood'; $('toOutcomeBtn').onclick = () => { openGame(); setSpeed(0); };
+  window.scrollTo(0, 0);
+}
+
+function showOutcome() {
+  $('ending').hidden = true;
+  const e = $('outcomePage'); e.hidden = false;
+  const avg = s.grades.reduce((a, b) => a + b.score, 0) / Math.max(1, s.grades.length);
+  const field = DEGREES[s.degree][0];
+  const cards = [
+    ['Education', s.graduated ? `${s.name} graduated in ${field} with an average grade of ${grade(avg)} (${s.credits}/120 credits).` : `${s.name} left ${field} with ${s.credits} credits. Returning remains an option.`],
+    ['Career & Ambitions', s.business ? `${s.name} built ${s.business} generating ${money(s.startupRevenue)} in net startup proceeds.` : `${s.name} focused on ${s.focus} during college, building momentum toward a ${DEGREES[s.degree][2]} path.`],
+    ['Finances', `${s.name} finished with ${money(s.cash)} available funds and ${money(s.studentDebt || 0)} in student loans.`],
+    ['Love & Family', s.partner ? `${s.married ? 'Married to' : 'Dating'} ${s.partner} (${Math.round(s.bond)}% bond). Children: ${s.children}.` : `${s.name} ends college single and open to the next chapter.`],
+    ['Health & Lifestyle', `Health ${Math.round(s.health)}% · Leisure balance ${Math.round(s.leisure)}% · Happiness ${Math.round(s.happy)}%.`],
+    ['Looking Ahead', s.graduated ? 'College is complete—the choices and resilience built here shape everything that comes next.' : 'This ending is a change of direction, not the end of the story.']
+  ];
+  e.innerHTML = `
+    <div class="report-hero">
+      <div>
+        <div class="eyebrow">Epilogue</div>
+        <h2 style="font-size:30px;margin-top:4px">The Next Chapter</h2>
+        <p class="muted" style="margin:0">${s.name} · Age ${age()} · ${s.person}</p>
+      </div>
+      <div style="font-size:48px">${s.graduated ? '🎓' : '🌱'}</div>
+    </div>
+    <div class="epilogue-grid">
+      ${cards.map(([h, p]) => `<div class="epilogue-card"><div class="eyebrow">${h}</div><p>${p}</p></div>`).join('')}
+    </div>
+    <button class="btn-primary" id="playAgainBtn">Begin a New Journey</button>
+  `;
+  $('playAgainBtn').onclick = () => {
+    setSpeed(0); e.hidden = true; $('game').hidden = true; $('setup').hidden = false; $('exportBtn').hidden = true;
+  };
+  window.scrollTo(0, 0);
+}
+
+// ─── TIME CONTROLS ───────────────────────────────────────────────────────────
+function hourTick() {
+  if (s.ended) return;
+  let a = age() >= 65 ? (s.hour < 7 || s.hour >= 23 ? "Sleep" : [7,12,18].includes(s.hour) ? "Eat" : s.hour === 19 ? "Gym" : s.hour === 21 && s.partner ? "Date" : "Relax") : plan(s.hour);
+  if (s.hour === 21 && age() < 65 && Math.random() < ({ Intellectual: .015, 'Social Butterfly': .15, Ambitious: .025, Romantic: .04, Adventurer: .19, Practical: .01 }[s.person] || .02)) a = 'Party';
+  if (s.hour === 19 && s.leisure < 45 && Math.random() < .35) a = 'Recovery';
+  if (s.collegeDone && !s.salary && age() < 65 && s.hour === 9 && Math.random() < .15) a = 'Apply for job';
+  act(a);
+}
+function tick() {
+  if (!s || s.ended) return;
+  hourTick();
+  render();
+}
+function setSpeed(ms) {
+  clearInterval(timer);
+  auto = ms > 0 && s && !s.ended;
+  if (auto) timer = setInterval(tick, ms);
+  document.querySelectorAll('[data-speed]').forEach(b => b.classList.toggle('active', +b.dataset.speed === ms));
+}
+
+document.querySelectorAll('[data-speed]').forEach(b => b.onclick = () => { sfxClick(); setSpeed(+b.dataset.speed); });
+$('nextDayBtn').onclick = () => {
+  if (!s || s.ended) return;
+  sfxClick();
+  setSpeed(0);
+  for (let i = 0; i < 24 && !s.ended; i++) hourTick();
+  render(); save();
+};
+$('start').onclick = start;
+$('restart').onclick = () => {
+  sfxClick();
+  const card = $('modalCard');
+  card.innerHTML = `<div class="eyebrow">Reset</div><h2 style="margin-top:6px">Start a new life?</h2><p class="muted">Your current run (${s.name}, Day ${s.day + 1}) will be replaced.</p>
+    <div style="display:flex;gap:10px;margin-top:16px">
+      <button class="btn-danger" id="confirmReset">Yes, reset</button>
+      <button id="cancelReset">Cancel</button>
+    </div>`;
+  $('confirmReset').onclick = () => {
+    $('modalBackdrop').hidden = true; setSpeed(0); localStorage.removeItem(SAVE_KEY);
+    $('game').hidden = true; $('setup').hidden = false; $('exportBtn').hidden = true;
+  };
+  $('cancelReset').onclick = () => { $('modalBackdrop').hidden = true; };
+  $('modalBackdrop').hidden = false;
+};
+
+// ─── RENDER HUD, ACTIONS & JOURNAL ───────────────────────────────────────────
+function renderJournal() {
+  const box = $('journal');
+  box.replaceChildren();
+  const filtered = activeFilter === 'All' ? s.log : s.log.filter(x => x.cat === activeFilter);
+  $('logCount').textContent = `${filtered.length} entries`;
+  filtered.slice(0, 80).forEach(x => {
+    const row = document.createElement('div');
+    row.className = 'journal-item';
+    const dot = document.createElement('span');
+    dot.className = 'j-dot';
+    dot.style.background = CAT_COLORS[x.cat] || CAT_COLORS.General;
+    const body = document.createElement('div');
+    body.innerHTML = `<span class="j-meta">Age ${x.age} · Day ${x.day + 1} · ${String(x.hour).padStart(2, '0')}:00 · ${x.cat}</span>${x.text}`;
+    row.append(dot, body);
+    box.append(row);
+  });
+}
+
+function render() {
+  if (!s || s.ended) return;
+  const deg = DEGREES[s.degree];
+  const activity = s.lastActivity || plan(s.hour);
+  const seasonIdx = Math.floor((s.day % 365) / 91);
+  const seasonName = ['Spring 🌸', 'Summer ☀️', 'Autumn 🍂', 'Winter ❄️'][seasonIdx] || 'Autumn 🍂';
+  const tod = s.hour < 6 || s.hour >= 21 ? 'Night' : s.hour < 11 ? 'Morning' : s.hour < 17 ? 'Day' : 'Sunset';
+
+  $('who').textContent = `${s.name} · ${s.person}`;
+  $('clockAge').textContent = `Age ${age()}`;
+  $('clockTerm').textContent = `Year ${Math.min(4, Math.floor(s.grades.length / 2) + 1)} · Sem ${Math.min(8, s.grades.length + 1)}`;
+  $('clockDay').textContent = `Day ${s.day + 1} · ${String(s.hour).padStart(2, '0')}:00`;
+  $('clockDegree').textContent = deg[0];
+
+  const wEl = $('wallet');
+  wEl.textContent = money(s.cash);
+  wEl.classList.toggle('neg', s.cash < 0);
+  $('debtNote').textContent = s.studentDebt > 0 ? `Loans: ${money(s.studentDebt)}` : `Monthly aid: ${money(s.familySupport + s.grant + s.scholarship)}`;
+
+  $('sceneTitle').textContent = activity;
+  $('sceneDetail').textContent = `${deg[0]} · Focus: ${s.focus}`;
+  $('seasonChip').textContent = `${seasonName} · ${tod}`;
+
+  const av = avatarSVG({ sex: s.sex, accent: deg[4], energy: s.energy, happy: s.happy, activity, glasses: s.person === 'Intellectual' });
+  $('hudPortrait').innerHTML = av;
+  $('sceneAvatar').innerHTML = av;
+
+  // Academic
+  const curG = grade(currentScore());
+  $('gradePill').textContent = `Current: ${curG}`;
+  $('semBar').style.width = `${Math.min(100, (s.termDays / 182) * 100)}%`;
+  $('semText').textContent = `Semester ${Math.min(8, s.grades.length + 1)} of 8 · Day ${s.termDays}/182 · ${s.credits}/120 credits`;
+  const strip = $('semStrip'); strip.replaceChildren();
+  for (let i = 0; i < 8; i++) {
+    const d = document.createElement('div');
+    d.className = 'sem-box' + (i === s.grades.length ? ' active' : '');
+    d.innerHTML = `S${i + 1}<strong>${s.grades[i]?.grade || '—'}</strong>`;
+    strip.append(d);
+  }
+
+  // Stats
+  const statsData = [
+    ['Health', s.health, s.health >= 70 ? 'Healthy & active' : s.health >= 40 ? 'Needs rest soon' : 'Low — recover'],
+    ['Energy', s.energy, s.energy >= 60 ? 'Alert & ready' : s.energy >= 30 ? 'Getting tired' : 'Exhausted'],
+    ['Happiness', s.happy, s.happy >= 70 ? 'Thriving' : s.happy >= 40 ? 'Okay' : 'Struggling'],
+    ['Romance', s.bond, s.partner ? `${s.stage} · ${s.partner}` : 'Single'],
+    ['Career', s.career, s.business || (s.salary ? s.job : s.focus)],
+    ['Social / Leisure', s.leisure, s.leisure >= 65 ? 'Balanced lifestyle' : 'Needs downtime']
+  ];
+  const st = $('stats'); st.replaceChildren();
+  statsData.forEach(([k, v, sub]) => {
+    const col = v < 35 ? '#f06d6d' : v < 65 ? '#f0b64d' : '#6ce0a7';
+    const d = document.createElement('div');
+    d.className = 'stat-tile';
+    d.innerHTML = `<div class="stat-head"><span>${k}</span><span>${Math.round(v)}%</span></div>
+      <div class="meter"><div class="meter-fill" style="width:${clamp(v)}%;background:${col}"></div></div>
+      <small>${sub}</small>`;
+    st.append(d);
+  });
+  $('statusSummary').textContent = `Total Income: ${money(s.income)} · Expenses: ${money(s.expenses)} · Partner: ${s.partner || 'None'} · Children: ${s.children}`;
+
+  // Manual Actions
+  const acts = ['Class', 'Study', 'Gym', 'Eat', 'Sleep', 'Socialize', 'Date', 'Relax', 'Part-time work', 'Work', 'Apply for job', 'Marry', 'Launch Startup', 'Restaurant', 'Software business'];
+  const ab = $('actions'); ab.replaceChildren();
+  acts.forEach(a => {
+    const b = document.createElement('button');
+    b.className = 'action-pill';
+    b.textContent = a;
+    let disabled = false, tip = `Perform ${a}`;
+    if (['Class', 'Study'].includes(a) && s.graduated) { disabled = true; tip = 'Already graduated'; }
+    if (a === 'Date' && !s.partner) { disabled = true; tip = 'Meet someone first'; }
+    if (a === 'Work' && !s.salary) { disabled = true; tip = 'No full-time job yet'; }
+    if (a === 'Apply for job' && (!s.collegeDone || s.salary)) { disabled = true; tip = 'Graduate first'; }
+    if (a === 'Marry' && (!s.partner || s.married || s.bond < 75)) { disabled = true; tip = 'Requires partner at 75%+ bond'; }
+    if (a === 'Launch Startup' && s.business) { disabled = true; tip = 'Already have a business'; }
+    if (['Restaurant', 'Software business'].includes(a) && (s.business || s.cash < 15000)) { disabled = true; tip = 'Requires $15,000'; }
+    b.disabled = disabled; b.title = tip;
+    b.onclick = () => { sfxClick(); act(a, true); save(); };
+    ab.append(b);
+  });
+
+  renderJournal();
+  lifetimeRender();
+  save();
+}
+
+// ─── ANIMATED LIVE CAMPUS CANVAS ─────────────────────────────────────────────
+const canvas = $('sceneCanvas');
+const ctx = canvas.getContext('2d');
+function resizeCanvas() {
+  const rect = $('sceneViewport').getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.max(300, Math.floor(rect.width * dpr));
+  canvas.height = Math.max(180, Math.floor(rect.height * dpr));
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+window.addEventListener('resize', resizeCanvas);
+
+function initParticles() {
+  sceneParticles = [];
+  for (let i = 0; i < 36; i++) {
+    sceneParticles.push({
+      x: Math.random(), y: Math.random(),
+      s: 1.5 + Math.random() * 2.5,
+      vx: -0.0005 + Math.random() * 0.001,
+      vy: 0.0006 + Math.random() * 0.0016
+    });
+  }
+}
+
+function drawScene() {
+  const w = canvas.clientWidth || 800, h = canvas.clientHeight || 280;
+  const hr = s ? s.hour : 10;
+  const season = s ? Math.floor((s.day % 365) / 91) : 2;
+  const actName = s ? (s.lastActivity || 'Class') : 'Class';
+
+  // Sky gradient by hour
+  let g = ctx.createLinearGradient(0, 0, 0, h);
+  if (hr >= 21 || hr < 5) { g.addColorStop(0, '#09111e'); g.addColorStop(1, '#162738'); }
+  else if (hr < 8) { g.addColorStop(0, '#2a3c5c'); g.addColorStop(0.6, '#b87664'); g.addColorStop(1, '#263845'); }
+  else if (hr >= 17) { g.addColorStop(0, '#2b3454'); g.addColorStop(0.55, '#c77a58'); g.addColorStop(1, '#1f333f'); }
+  else { g.addColorStop(0, '#2c6880'); g.addColorStop(1, '#1a3846'); }
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, w, h);
+
+  // Stars at night / Sun or Moon
+  if (hr >= 20 || hr < 6) {
+    ctx.fillStyle = 'rgba(255,255,240,0.7)';
+    for (let i = 0; i < 28; i++) {
+      ctx.beginPath();
+      ctx.arc(((i * 97) % w), ((i * 53) % (h * 0.55)), (i % 3 === 0 ? 1.8 : 1), 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.fillStyle = '#f2eed0';
+    ctx.beginPath(); ctx.arc(w * 0.82, h * 0.24, 18, 0, Math.PI * 2); ctx.fill();
+  } else {
+    const sunY = hr < 12 ? h * 0.35 : h * 0.28;
+    ctx.fillStyle = 'rgba(255, 224, 148, 0.22)';
+    ctx.beginPath(); ctx.arc(w * 0.8, sunY, 38, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#ffe59c';
+    ctx.beginPath(); ctx.arc(w * 0.8, sunY, 20, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // Distant rolling hills
+  ctx.fillStyle = 'rgba(14, 34, 42, 0.72)';
+  ctx.beginPath(); ctx.moveTo(0, h);
+  ctx.quadraticCurveTo(w * 0.28, h * 0.58, w * 0.56, h * 0.72);
+  ctx.quadraticCurveTo(w * 0.82, h * 0.55, w, h * 0.7);
+  ctx.lineTo(w, h); ctx.closePath(); ctx.fill();
+
+  // Campus buildings silhouette + glowing windows
+  const night = hr >= 18 || hr < 7;
+  const bldgs = [
+    [0.08, 0.42, 0.14, 0.46],
+    [0.24, 0.5, 0.12, 0.38],
+    [0.64, 0.46, 0.14, 0.42],
+    [0.8, 0.52, 0.13, 0.36]
+  ];
+  bldgs.forEach(([bx, by, bw, bh]) => {
+    const x = w * bx, y = h * by, rw = w * bw, rh = h * bh;
+    ctx.fillStyle = '#11222e';
+    ctx.fillRect(x, y, rw, rh);
+    ctx.fillStyle = night ? 'rgba(255, 214, 128, 0.78)' : 'rgba(165, 220, 232, 0.28)';
+    for (let r = 0; r < 3; r++) {
+      for (let c = 0; c < 3; c++) {
+        ctx.fillRect(x + 12 + c * (rw / 3.4), y + 14 + r * 24, 10, 14);
+      }
+    }
+  });
+
+  // Ground plane
+  ctx.fillStyle = season === 3 ? '#c8dce3' : '#163038';
+  ctx.fillRect(0, h - 38, w, 38);
+
+  // Activity accent glow behind avatar
+  const glowColor = actName === 'Party' ? 'rgba(244, 143, 177, 0.35)' :
+    actName === 'Date' ? 'rgba(255, 130, 160, 0.3)' :
+    actName === 'Startup work' ? 'rgba(240, 182, 77, 0.26)' :
+    'rgba(108, 224, 167, 0.2)';
+  const ag = ctx.createRadialGradient(w * 0.5, h * 0.72, 10, w * 0.5, h * 0.72, 120);
+  ag.addColorStop(0, glowColor); ag.addColorStop(1, 'transparent');
+  ctx.fillStyle = ag;
+  ctx.fillRect(0, 0, w, h);
+
+  // Weather / seasonal particles
+  sceneParticles.forEach(p => {
+    p.x += p.vx; p.y += p.vy;
+    if (p.y > 1) { p.y = -0.02; p.x = Math.random(); }
+    if (p.x < 0) p.x = 1; if (p.x > 1) p.x = 0;
+    ctx.fillStyle = season === 3 ? 'rgba(255,255,255,0.72)' :
+      season === 2 ? 'rgba(240,162,92,0.68)' :
+      season === 0 ? 'rgba(255,188,210,0.68)' : 'rgba(180,235,215,0.35)';
+    ctx.beginPath();
+    ctx.arc(p.x * w, p.y * h, p.s, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  requestAnimationFrame(drawScene);
+}
+
+
+function lifetimeInit(){s.kids ??= []; s.home ??= 0; s.investments ??= 0; s.pension ??= 0; s.employees ??= 0; s.history ??= []; s.collegeDone ??= s.graduated;}
+function lifetimeDay(){
+ lifetimeInit(); if(!s.collegeDone)return;
+ if(s.day%30===0){let pay=s.pension; s.cash+=pay; s.income+=pay; let debt=Math.min(s.studentDebt,Math.max(0,s.cash-1000),250);s.cash-=debt;s.studentDebt-=debt;s.expenses+=debt; if(s.home){s.cash-=150;s.expenses+=150;} if(s.employees){let profit=s.employees*(Math.random()*900-300);s.cash+=profit; if(profit>0)s.income+=profit;else s.expenses-=profit;}}
+ if(s.day%365===0){let a=age();s.investments*=1+(Math.random()*.20-.07);s.home*=1.02;if(a>=65&&!s.pension){s.pension=Math.max(900,Math.min(3500,s.salary/36));s.salary=0;s.job='Retired';log('Entered retirement.','Career');}if(a>=65)s.health=clamp(s.health-3);s.history.push({age:a,net:s.cash+s.home+s.investments-s.studentDebt,health:Math.round(s.health),happy:Math.round(s.happy)});log('Birthday: age '+a,'General');if(s.fastLife&&a<65){if(!s.home&&s.cash>140000)lifeAction('Buy home');if(s.cash>25000)lifeAction('Invest $5,000');if(s.business&&s.cash>30000&&s.employees<10)lifeAction('Hire employee');}}
+ for(const k of s.kids)if(s.day-k===6570)log('A child reached adulthood.','Romance');
+ if(age()>=85){s.ended=true;s.fastLife=false;setSpeed(0);save();legacy();}
+}
+function lifeAction(a){lifetimeInit();if(a==='Buy home'&&!s.home&&s.cash>=120000){s.cash-=120000;s.home=120000;}else if(a==='Sell home'&&s.home){s.cash+=s.home;s.home=0;}else if(a==='Invest $5,000'&&s.cash>=5000){s.cash-=5000;s.investments+=5000;}else if(a==='Sell investments'&&s.investments){s.cash+=s.investments;s.investments=0;}else if(a==='Hire employee'&&s.business&&s.cash>=5000){s.cash-=5000;s.expenses+=5000;s.employees++;}else if(a==='Close business'&&s.business){s.business='';s.employees=0;}else return;log(a,'Money');if(!s.fastLife)render();}
+function lifetimeRender(){lifetimeInit();if(!s.collegeDone)return;let a=age();$('clockTerm').textContent=a>=65?'Retirement':a>=45?'Established life':a>=30?'Building a life':'Independence';$('sceneDetail').textContent=s.home?'Homeowner · '+s.job:'Renter · '+s.job;$('gradePill').textContent=s.graduated?'Graduate':'Education complete';$('semBar').style.width=Math.min(100,(a-18)/67*100)+'%';$('semText').textContent='Lifetime progress · Age '+a+' of 85';$('semStrip').replaceChildren();$('statusSummary').textContent+=' · Home: '+money(s.home)+' · Investments: '+money(s.investments)+' · Employees: '+s.employees+' · Pension/month: '+money(s.pension);for(const action of ['Buy home','Sell home','Invest $5,000','Sell investments','Hire employee','Close business']){let b=document.createElement('button');b.className='action-pill';b.textContent=action;b.onclick=()=>lifeAction(action);$('actions').append(b);}for(const b of $('actions').children){if(['Class','Study'].includes(b.textContent)||a>=65&&['Work','Apply for job','Part-time work'].includes(b.textContent))b.disabled=true;}if(a>=55){$('sceneAvatar').style.filter='grayscale(.35)';$('hudPortrait').style.filter='grayscale(.35)';}else{$('sceneAvatar').style.filter='';$('hudPortrait').style.filter='';}}
+function legacy(){ $('game').hidden=true;$('ending').hidden=true;let e=$('outcomePage');e.hidden=false;e.replaceChildren();let title=document.createElement('h2');title.textContent=s.name+' · Your Legacy';e.append(title);for(const [k,v] of [['Journey complete','Age 85'],['Education',s.graduated?'Graduate':'Alternative path'],['Career',s.job],['Net worth',money(s.cash+s.home+s.investments-s.studentDebt)],['Family',s.children+' children'],['Happiness',Math.round(s.happy)+'%'],['Health',Math.round(s.health)+'%']]){let d=document.createElement('p');d.textContent=k+': '+v;e.append(d);}let b=document.createElement('button');b.textContent='Begin a new life';b.onclick=()=>{e.hidden=true;$('setup').hidden=false;};e.append(b);}
+let lifeTimer=null;function stopLife(){clearInterval(lifeTimer);lifeTimer=null;if(s)s.fastLife=false;$('lifeAuto').textContent='Auto Life';}
+function batch(days){if(!s||s.ended)return;s.fastLife=true;for(let i=0;i<days*24&&!s.ended;i++)hourTick();s.fastLife=false;if(!s.ended)render();else stopLife();}
+$('nextYear').onclick=()=>{stopLife();setSpeed(0);batch(365);};$('lifeAuto').onclick=()=>{if(lifeTimer){stopLife();return;}setSpeed(0);$('lifeAuto').textContent='Stop Auto Life';lifeTimer=setInterval(()=>batch(30),150);};document.querySelectorAll('[data-speed],#nextDayBtn,#restart').forEach(b=>b.addEventListener('click',stopLife));
+
+window.onload = () => {
+  initSetup();
+  initParticles();
+  resizeCanvas();
+  requestAnimationFrame(drawScene);
+};
+</script>
+</body>
+</html>
