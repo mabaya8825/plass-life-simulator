@@ -1,1 +1,17 @@
-{"name":"PLASS Life Simulator","short_name":"PLASS Life","start_url":"./","scope":"./","display":"standalone","theme_color":"#315f50","background_color":"#edf2ee","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
+{
+  "name": "PLASS Life Simulator",
+  "short_name": "PLASS Life",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#0f1b24",
+  "background_color": "#0b141c",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
