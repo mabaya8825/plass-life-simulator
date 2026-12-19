@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0f1b24">
-<title>PLASS Life Simulator</title>
+<title>PLASS Life Simulator V4.1</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -1124,7 +1126,7 @@ function updateSetupPreview() {
 function save() {
   if (!s) return;
   try {
-    localStorage.setItem(SAVE_KEY, JSON.stringify({ v: 3, savedAt: Date.now(), state: {...s, fastLife:false} }));
+    localStorage.setItem(SAVE_KEY, JSON.stringify({ v: 4, savedAt: Date.now(), state: {...s, fastLife:false} }));
   } catch {}
 }
 function loadSave() {
@@ -1137,7 +1139,7 @@ function loadSave() {
 
 $('exportBtn').onclick = () => {
   if (!s) return;
-  const blob = new Blob([JSON.stringify({ v: 3, savedAt: Date.now(), state: {...s, fastLife:false} }, null, 2)], { type: 'application/json' });
+  const blob = new Blob([JSON.stringify({ v: 4, savedAt: Date.now(), state: {...s, fastLife:false} }, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = `plass-${(s.name || 'life').toLowerCase().replace(/\W+/g, '-')}-day${s.day + 1}.json`;
@@ -1214,7 +1216,7 @@ function openGame() {
 
   $('setup').hidden = true; $('ending').hidden = true; $('outcomePage').hidden = true;
   $('game').hidden = false; $('exportBtn').hidden = false;
-  lifetimeInit(); render();
+  lifetimeInit(); if(s.ended){legacy();return;} render();
 }
 
 function plan(h) {
@@ -1414,7 +1416,7 @@ function act(a, manual = false) {
     }
     if (!s.collegeDone && s.day % 182 === 0) finishTerm();
     lifetimeDay();
-    if (!s.collegeDone && !s.fastLife && s.day > 15 && s.day % 45 === 0 && !s.ended && Math.random() < 0.72) triggerChoiceEvent();
+    if (!s.collegeDone && s.day > 15 && s.day % 45 === 0 && !s.ended && Math.random() < 0.72) triggerChoiceEvent();
   }
 
   for (const k of ['energy', 'health', 'happy', 'social']) s[k] = clamp(s[k]);
@@ -1422,6 +1424,8 @@ function act(a, manual = false) {
 }
 
 // ─── INTERACTIVE CHOICE EVENTS ───────────────────────────────────────────────
+let decisionTimer=null, currentSpeed=0;
+function countdown(card, choose, seconds=30){ clearInterval(decisionTimer); const note=document.createElement("p"); note.className="muted"; card.append(note); const deadline=Date.now()+seconds*1000; const update=()=>{const left=Math.max(0,Math.ceil((deadline-Date.now())/1000));note.textContent="Automatic selection in "+left+" seconds";if(!left){clearInterval(decisionTimer);decisionTimer=null;if(!$("modalBackdrop").hidden && note.isConnected)choose();}};update();decisionTimer=setInterval(update,250);}
 function triggerChoiceEvent() {
   const pool = [
     {
@@ -1462,23 +1466,24 @@ function triggerChoiceEvent() {
     }
   ];
   const ev = pool[Math.floor(Math.random() * pool.length)];
-  setSpeed(0);
+  if(s.fastLife){const opt=ev.options[Math.floor(Math.random()*ev.options.length)];opt.fn();log("Auto Life: "+opt.label,"General");return;}
+  const resumeSpeed=currentSpeed; setSpeed(0);
   sfxChime();
   const card = $('modalCard');
   card.innerHTML = `<div class="eyebrow">${ev.eyebrow}</div><h2 style="margin-top:6px">${ev.title}</h2><p class="muted" style="font-size:14px;line-height:1.55">${ev.body}</p>`;
+  let resolved=false; const resolve=(opt,automatic=false)=>{if(resolved)return;resolved=true;clearInterval(decisionTimer);decisionTimer=null;opt.fn();if(automatic)log("Timed choice: "+opt.label,"General");$("modalBackdrop").hidden=true;render();save();if(resumeSpeed&&!s.ended&&$("ending").hidden)setSpeed(resumeSpeed);};
   ev.options.forEach(opt => {
     const b = document.createElement('button');
     b.className = 'choice-option';
     b.innerHTML = `<strong>${opt.label}</strong><small>${opt.preview}</small>`;
     b.onclick = () => {
       sfxClick();
-      opt.fn();
-      $('modalBackdrop').hidden = true;
-      render(); save();
+      resolve(opt);
     };
     card.append(b);
   });
   $('modalBackdrop').hidden = false;
+  countdown(card,()=>resolve(ev.options[Math.floor(Math.random()*ev.options.length)],true));
 }
 
 function showToastModal(title, body) {
@@ -1487,9 +1492,10 @@ function showToastModal(title, body) {
   const b = document.createElement('button');
   b.className = 'btn-primary';
   b.textContent = 'Got it';
-  b.onclick = () => { $('modalBackdrop').hidden = true; };
+  b.onclick = () => { clearInterval(decisionTimer); $('modalBackdrop').hidden = true; };
   card.append(b);
   $('modalBackdrop').hidden = false;
+  countdown(card,()=>b.click());
 }
 
 // ─── ACADEMICS & ENDINGS ─────────────────────────────────────────────────────
@@ -1617,7 +1623,7 @@ function showOutcome() {
 
 // ─── TIME CONTROLS ───────────────────────────────────────────────────────────
 function hourTick() {
-  if (s.ended) return;
+  if (s.ended || (!s.fastLife && !$("modalBackdrop").hidden) || (!s.fastLife && !$("ending").hidden)) return;
   let a = age() >= 65 ? (s.hour < 7 || s.hour >= 23 ? "Sleep" : [7,12,18].includes(s.hour) ? "Eat" : s.hour === 19 ? "Gym" : s.hour === 21 && s.partner ? "Date" : "Relax") : plan(s.hour);
   if (s.hour === 21 && age() < 65 && Math.random() < ({ Intellectual: .015, 'Social Butterfly': .15, Ambitious: .025, Romantic: .04, Adventurer: .19, Practical: .01 }[s.person] || .02)) a = 'Party';
   if (s.hour === 19 && s.leisure < 45 && Math.random() < .35) a = 'Recovery';
@@ -1630,6 +1636,7 @@ function tick() {
   render();
 }
 function setSpeed(ms) {
+  currentSpeed=ms;
   clearInterval(timer);
   auto = ms > 0 && s && !s.ended;
   if (auto) timer = setInterval(tick, ms);
@@ -1884,14 +1891,14 @@ function drawScene() {
 function lifetimeInit(){s.kids ??= []; s.home ??= 0; s.investments ??= 0; s.pension ??= 0; s.employees ??= 0; s.history ??= []; s.collegeDone ??= s.graduated;}
 function lifetimeDay(){
  lifetimeInit(); if(!s.collegeDone)return;
- if(s.day%30===0){let pay=s.pension; s.cash+=pay; s.income+=pay; let debt=Math.min(s.studentDebt,Math.max(0,s.cash-1000),250);s.cash-=debt;s.studentDebt-=debt;s.expenses+=debt; if(s.home){s.cash-=150;s.expenses+=150;} if(s.employees){let profit=s.employees*(Math.random()*900-300);s.cash+=profit; if(profit>0)s.income+=profit;else s.expenses-=profit;}}
+ if(s.day%30===0){let pay=s.pension; s.cash+=pay; s.income+=pay; let debt=Math.min(s.studentDebt,Math.max(0,s.cash-1000),250);s.cash-=debt;s.studentDebt-=debt;s.expenses+=debt; if(s.home){s.cash-=150;s.expenses+=150;} if(s.employees){let profit=s.employees*(Math.random()*900-300);if(profit<0&&s.cash+profit<1000){s.employees=0;profit=0;log('Reduced staffing to protect cash reserves.','Money');}s.cash+=profit; if(profit>0)s.income+=profit;else s.expenses-=profit;}}
  if(s.day%365===0){let a=age();s.investments*=1+(Math.random()*.20-.07);s.home*=1.02;if(a>=65&&!s.pension){s.pension=Math.max(900,Math.min(3500,s.salary/36));s.salary=0;s.job='Retired';log('Entered retirement.','Career');}if(a>=65)s.health=clamp(s.health-3);s.history.push({age:a,net:s.cash+s.home+s.investments-s.studentDebt,health:Math.round(s.health),happy:Math.round(s.happy)});log('Birthday: age '+a,'General');if(s.fastLife&&a<65){if(!s.home&&s.cash>140000)lifeAction('Buy home');if(s.cash>25000)lifeAction('Invest $5,000');if(s.business&&s.cash>30000&&s.employees<10)lifeAction('Hire employee');}}
  for(const k of s.kids)if(s.day-k===6570)log('A child reached adulthood.','Romance');
  if(age()>=85){s.ended=true;s.fastLife=false;setSpeed(0);save();legacy();}
 }
-function lifeAction(a){lifetimeInit();if(a==='Buy home'&&!s.home&&s.cash>=120000){s.cash-=120000;s.home=120000;}else if(a==='Sell home'&&s.home){s.cash+=s.home;s.home=0;}else if(a==='Invest $5,000'&&s.cash>=5000){s.cash-=5000;s.investments+=5000;}else if(a==='Sell investments'&&s.investments){s.cash+=s.investments;s.investments=0;}else if(a==='Hire employee'&&s.business&&s.cash>=5000){s.cash-=5000;s.expenses+=5000;s.employees++;}else if(a==='Close business'&&s.business){s.business='';s.employees=0;}else return;log(a,'Money');if(!s.fastLife)render();}
+function lifeAction(a){lifetimeInit();if(a==='Buy home'&&!s.home&&s.cash>=120000){s.cash-=120000;s.home=120000;}else if(a==='Sell home'&&s.home){s.cash+=s.home;s.home=0;}else if(a==='Invest $5,000'&&s.cash>=5000){s.cash-=5000;s.investments+=5000;}else if(a==='Sell investments'&&s.investments){s.cash+=s.investments;s.investments=0;}else if(a==='Hire employee'&&s.business&&s.cash>=15000+5000*s.employees&&s.employees<10){s.cash-=5000;s.expenses+=5000;s.employees++;}else if(a==='Close business'&&s.business){s.business='';s.employees=0;}else return;log(a,'Money');if(!s.fastLife)render();}
 function lifetimeRender(){lifetimeInit();if(!s.collegeDone)return;let a=age();$('clockTerm').textContent=a>=65?'Retirement':a>=45?'Established life':a>=30?'Building a life':'Independence';$('sceneDetail').textContent=s.home?'Homeowner · '+s.job:'Renter · '+s.job;$('gradePill').textContent=s.graduated?'Graduate':'Education complete';$('semBar').style.width=Math.min(100,(a-18)/67*100)+'%';$('semText').textContent='Lifetime progress · Age '+a+' of 85';$('semStrip').replaceChildren();$('statusSummary').textContent+=' · Home: '+money(s.home)+' · Investments: '+money(s.investments)+' · Employees: '+s.employees+' · Pension/month: '+money(s.pension);for(const action of ['Buy home','Sell home','Invest $5,000','Sell investments','Hire employee','Close business']){let b=document.createElement('button');b.className='action-pill';b.textContent=action;b.onclick=()=>lifeAction(action);$('actions').append(b);}for(const b of $('actions').children){if(['Class','Study'].includes(b.textContent)||a>=65&&['Work','Apply for job','Part-time work'].includes(b.textContent))b.disabled=true;}if(a>=55){$('sceneAvatar').style.filter='grayscale(.35)';$('hudPortrait').style.filter='grayscale(.35)';}else{$('sceneAvatar').style.filter='';$('hudPortrait').style.filter='';}}
-function legacy(){ $('game').hidden=true;$('ending').hidden=true;let e=$('outcomePage');e.hidden=false;e.replaceChildren();let title=document.createElement('h2');title.textContent=s.name+' · Your Legacy';e.append(title);for(const [k,v] of [['Journey complete','Age 85'],['Education',s.graduated?'Graduate':'Alternative path'],['Career',s.job],['Net worth',money(s.cash+s.home+s.investments-s.studentDebt)],['Family',s.children+' children'],['Happiness',Math.round(s.happy)+'%'],['Health',Math.round(s.health)+'%']]){let d=document.createElement('p');d.textContent=k+': '+v;e.append(d);}let b=document.createElement('button');b.textContent='Begin a new life';b.onclick=()=>{e.hidden=true;$('setup').hidden=false;};e.append(b);}
+function legacy(){ $('game').hidden=true;$('ending').hidden=true;let e=$('outcomePage');e.hidden=false;e.replaceChildren();let title=document.createElement('h2');title.textContent=s.name+' · Your Legacy';e.append(title);for(const [k,v] of [['Journey complete','Age 85'],['Education',s.graduated?'Graduate':'Alternative path'],['Career',s.job],['Net worth',money(s.cash+s.home+s.investments-s.studentDebt)],['Family',s.children+' children'],['Happiness',Math.round(s.happy)+'%'],['Health',Math.round(s.health)+'%']]){let d=document.createElement('p');d.textContent=k+': '+v;e.append(d);}let b=document.createElement('button');b.textContent='Begin a new life';b.onclick=()=>{e.hidden=true;$('setup').hidden=false;};e.append(b);let ex=document.createElement('button');ex.textContent='Export completed life';ex.onclick=()=>$('exportBtn').click();e.append(ex);}
 let lifeTimer=null;function stopLife(){clearInterval(lifeTimer);lifeTimer=null;if(s)s.fastLife=false;$('lifeAuto').textContent='Auto Life';}
 function batch(days){if(!s||s.ended)return;s.fastLife=true;for(let i=0;i<days*24&&!s.ended;i++)hourTick();s.fastLife=false;if(!s.ended)render();else stopLife();}
 $('nextYear').onclick=()=>{stopLife();setSpeed(0);batch(365);};$('lifeAuto').onclick=()=>{if(lifeTimer){stopLife();return;}setSpeed(0);$('lifeAuto').textContent='Stop Auto Life';lifeTimer=setInterval(()=>batch(30),150);};document.querySelectorAll('[data-speed],#nextDayBtn,#restart').forEach(b=>b.addEventListener('click',stopLife));
@@ -1901,6 +1908,7 @@ window.onload = () => {
   initParticles();
   resizeCanvas();
   requestAnimationFrame(drawScene);
+  if('serviceWorker' in navigator && location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(console.warn);
 };
 </script>
 </body>
